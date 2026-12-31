@@ -108,6 +108,36 @@ tax(root){
     for(let i=0;i<100;i++){const p0=i<A[1],p1=i<B[1];let q=p0?1:0,mv=0;if(p0!==p1){const lo=Math.min(A[1],B[1]),d=Math.abs(A[1]-B[1]),w=((p0?(A[1]-1-i):(i-lo))/d)*.55;const e=cl((f-w)/.42,0,1);mv=e>0&&e<1;q=p0?1-ease(e):ease(e)}if(q>.5)np++;
       const s0=slot(i,false),s1=slot(i,true),X0=lerp(s0[0],s1[0],q),Y0=lerp(s0[1],s1[1],q)-(mv?Math.abs(Math.sin(f*40+i))*5:0),o=pp[i],pay=q>.5;o.g.setAttribute('transform',`translate(${X0.toFixed(1)} ${Y0.toFixed(1)})`);o.f.forEach(e=>e.setAttribute('fill',pay?'var(--a)':'var(--g)'));o.s.setAttribute('transform',`translate(${small?11:12} 4) scale(${pay?kk.toFixed(2):0})`)}
     b1.textContent=np+' of 100';b2.textContent='₹'+bill.toFixed(1)+' lakh';b3.textContent='₹'+lerp(A[3],B[3],f).toFixed(2)+' lakh crore';lN.textContent=`Owe nothing: ${100-np}`;lP.textContent=`Owe tax: ${np}`});
+},
+/* 5. protests: people walk up with a banner, meet the barricade and end up on the detained side */
+protest(root){
+  const X=D.protest,N=X.length,U=10,small=root.clientWidth<600,W=small?430:940,H=small?818:496,num=v=>v.toLocaleString('en-IN');
+  root.innerHTML=`<div class="top"><div class="yr w"></div><div class="n"><b></b><span>held so far, lowest counts</span></div><div class="n"><b></b><span>highest counts</span></div></div><div class="stage"><canvas role="img" aria-label="People walking to a barricade and being held. Across six protests since October 2026, between ${num(X.reduce((a,x)=>a+x[3],0))} and ${num(X.reduce((a,x)=>a+x[4],0))} people were detained or arrested."></canvas></div><div class="lg"><span><i style="background:var(--a)"></i>Held at this protest</span><span><i style="background:var(--dk)"></i>Held earlier</span><span><i style="border:1.5px solid var(--g)"></i>Only in the highest count</span><span>One figure is 10 people.</span></div><div class="card" aria-live="polite"></div>`;
+  const cv=root.querySelector('canvas'),x=cv.getContext('2d'),dpr=Math.max(2,window.devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;
+  const pen=small?[14,268,402]:[392,40,534],cw=small?13.4:14.05,rh=small?20:20.5,C=Math.floor(pen[2]/cw),st=small?[14,70,402,130]:[16,86,300,330];
+  const rnd=i=>{const s=Math.sin(i*127.1+11.7)*43758.5453;return s-Math.floor(s)};
+  const F=[];X.forEach((e,j)=>{const lo=Math.max(1,Math.round(e[3]/U)),hi=Math.max(lo,Math.round(e[4]/U));for(let k=0;k<hi;k++)F.push({j,k,n:hi,low:k<lo})});
+  F.forEach((f,i)=>{f.sx=pen[0]+cw/2+(i%C)*cw;f.sy=pen[1]+12+Math.floor(i/C)*rh;f.cx=st[0]+10+rnd(i)*(st[2]-20);f.cy=st[1]+16+rnd(i+999)*(st[3]-30);f.o=rnd(i+555)});
+  const [b1,b2]=root.querySelectorAll('.n b'),yr=root.querySelector('.yr'),card=root.querySelector('.card');let shown=-1;
+  rig(root,N,t=>{const e=X[cl(Math.ceil(t-1e-6)-1,0,N-1)];return e[0]+', '+e[1]},t=>X[Math.min(N-1,Math.floor(t))][4]>2000?7000:3400,t=>{
+    const c=getComputedStyle(root),v=n=>c.getPropertyValue(n).trim(),j=cl(Math.ceil(t-1e-6)-1,0,N-1),f=t<=0?0:t-j,A=v('--a'),DK=v('--dk'),G=v('--g');let lo=0,hi=0;
+    x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);x.lineCap='round';
+    x.fillStyle=v('--paper');x.strokeStyle=v('--l');x.lineWidth=1;x.beginPath();x.rect(pen[0]-8,pen[1]-8,pen[2]+14,Math.ceil(F.length/C)*rh+18);x.fill();x.stroke();
+    x.font="600 16px 'Source Sans 3',system-ui,sans-serif";x.fillStyle=v('--m');x.textAlign='left';x.fillText('Held by police',pen[0]-6,pen[1]-17);
+    /* barricade */
+    const seg=small?6:7;for(let i=0;i<seg;i++){const bx=small?14+i*68:326,by=small?214:52+i*58;x.save();x.beginPath();x.rect(bx,by,small?60:28,small?15:50);x.clip();x.fillStyle='#f2c230';x.fillRect(bx,by,70,60);x.strokeStyle='#1c1917';x.lineWidth=6;for(let k=-3;k<9;k++){x.beginPath();x.moveTo(bx+k*15-20,by+60);x.lineTo(bx+k*15+42,by-4);x.stroke()}x.restore();}
+    const fig=(X0,Y0,col,line)=>{if(line){x.strokeStyle=col;x.lineWidth=1.1;x.beginPath();x.arc(X0,Y0-6.4,2.5,0,7);x.stroke();x.beginPath();x.rect(X0-3,Y0-2.4,6,8.6);x.stroke()}else{x.fillStyle=col;x.beginPath();x.arc(X0,Y0-6.4,2.9,0,7);x.fill();x.beginPath();x.moveTo(X0-3.6,Y0+6.5);x.lineTo(X0-3.6,Y0-.5);x.quadraticCurveTo(X0-3.6,Y0-3,X0,Y0-3);x.quadraticCurveTo(X0+3.6,Y0-3,X0+3.6,Y0-.5);x.lineTo(X0+3.6,Y0+6.5);x.fill()}};
+    F.forEach(p=>{if(p.j>j||t<=0)return;const now=p.j===j;if(!now){if(p.low)lo+=0;fig(p.sx,p.sy,p.low?DK:G,!p.low);return}
+      const a=cl((f-p.o*.12)/.18,0,1),go=.38+.4*(p.k/p.n),b=cl((f-go)/.14,0,1);if(a<=0)return;let X0,Y0;
+      if(b<=0){X0=small?p.cx:lerp(-20,p.cx,ease(a));Y0=(small?lerp(-10,p.cy,ease(a)):p.cy)-(a<1?Math.abs(Math.sin(f*70+p.k))*2:Math.abs(Math.sin(f*26+p.o*9))*1.6)}else{const q=ease(b);X0=lerp(p.cx,p.sx,q);Y0=lerp(p.cy,p.sy,q)}
+      fig(X0,Y0,p.low?A:(b>=1?G:A),!p.low&&b>=1);
+      if(b<=0&&p.k%6===0){x.strokeStyle=v('--m');x.lineWidth=1.2;x.beginPath();x.moveTo(X0+4,Y0+1);x.lineTo(X0+4,Y0-14);x.stroke();x.fillStyle=v('--c');x.fillRect(X0-3,Y0-23,14,9);x.strokeRect(X0-3,Y0-23,14,9)}});
+    /* banner */
+    if(t>0){const o=cl(f/.12,0,1)*(1-cl((f-.86)/.12,0,1)*.65),bw=small?402:300,bx=small?14:16,by=small?14:34;x.globalAlpha=o;x.fillStyle=A;x.beginPath();x.moveTo(bx,by);for(let i=0;i<=20;i++)x.lineTo(bx+bw*i/20,by+Math.sin(i*.7+f*18)*2.4);for(let i=20;i>=0;i--)x.lineTo(bx+bw*i/20,by+36+Math.sin(i*.7+f*18)*2.4);x.closePath();x.fill();x.fillStyle=document.documentElement.dataset.theme==='dark'?'#1c1917':'#fff';x.font="800 19px 'Source Sans 3',system-ui,sans-serif";x.textAlign='center';x.fillText(X[j][2],bx+bw/2,by+25);x.globalAlpha=1}
+    const fr=t<=0?0:cl((f-.45)/.45,0,1);for(let i=0;i<j;i++){lo+=X[i][3];hi+=X[i][4]}lo+=X[j][3]*fr;hi+=X[j][4]*fr;
+    yr.textContent=X[j][0];b1.textContent=num(Math.round(lo));b2.textContent=num(Math.round(hi));
+    if(shown!==j){shown=j;const e=X[j];card.innerHTML=`<h3>${e[0]}: ${e[1]}</h3><p><b>${e[3]===e[4]?num(e[3]):num(e[3])+' to '+num(e[4])} held.</b> ${e[5]}</p><p style="font-size:14px">${e[6].map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(' · ')}</p>`}
+  });
 }};
 window.iwViz=function(scope){(scope||document).querySelectorAll('.iwv[data-viz]:not([data-on])').forEach(r=>{if(!r.offsetParent)return;r.dataset.on=1;V[r.dataset.viz](r)})};
 window.iwViz();
