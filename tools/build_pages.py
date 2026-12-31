@@ -24,6 +24,8 @@ srcs=lambda s:f'<p class="src">Sources: {s}</p>' if s else ''
 L=lambda u,t:f'<a href="{u}" rel="noopener">{t}</a>'
 
 cases=''.join((lambda h,m,b,s,d,st:f'<section id="{slug(h)}"><h2>{h}</h2><p class="meta">{d} · {st}</p><p>{b}</p>{srcs(s)}</section>')(*split(r[1]),text(r[0]),text(r[2])) for r in table('latest-cases'))
+assert 'in the RTI section below' in cases
+cases=cases.replace('in the RTI section below','on the <a href="/rti-activists-killed/">RTI activists page</a>')
 people=''.join((lambda h,m,b,s,c,st:f'<section id="{slug(h)}"><h2>{h}</h2><p class="meta">{" · ".join(m)} · {c}</p><p><b>{st}.</b> {b}</p>{srcs(s)}</section>')(*split(r[0])[:2],*split(r[2])[2:],text(r[1]),text(r[3])) for r in table('case-status'))
 RT=table('rti-activists'); rti='' ; names=[]
 for r in RT:
