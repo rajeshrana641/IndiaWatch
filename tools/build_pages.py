@@ -84,12 +84,29 @@ dict(slug='upi-merchant-fee',crumb='UPI merchant fee',
 <section><h2>Why other sites say it has started</h2><p>Several pages written before or around 15 October still say the fee is in force. They were not updated after NPCI’s steering committee put it off on 13 October.</p></section><p>{L("/#money","See the full UPI and tax breakdown on IndiaWatch")}</p>''',
  faq=[('Will I have to pay to use UPI?','No. Under the announced plan customers pay nothing, and transfers between people stay free.')]),
 ]
+import sys as _s; _s.path.insert(0,'tools')
+from whistleblowers import W
+died=[w for w in W if w[2]=='died']; hurt=[w for w in W if w[2]=='hurt']
+tab=lambda L_:'<table><thead><tr><th>Name</th><th>What happened</th></tr></thead><tbody>'+''.join(f'<tr><td><a href="#{slug(w[0])}">{w[0]}</a></td><td>{w[3]}</td></tr>' for w in L_)+'</tbody></table>'
+ent=lambda L_:''.join(f'<section id="{slug(n)}"><h2>{n}</h2><p class="meta">{m}</p><p><b>Exposed:</b> {e}</p><p><b>What happened:</b> {h}</p><p><b>Where it stands:</b> {s}</p>'+(f'<p><b>Also on record:</b> {o}</p>' if o else '')+srcs(' · '.join(L(u,t) for t,u in S))+'</section>' for n,m,g,k,e,h,s,o,S in L_)
+WORDS={5:'Five',6:'Six',7:'Seven',8:'Eight',9:'Nine',10:'Ten'}
+P.insert(1,dict(slug='whistleblowers-india',crumb='Whistleblowers: what happened next',
+ title='Whistleblowers in India Killed, Suspended or Arrested: The Cases',
+ desc=f'{len(W)} people who exposed corruption in India and what happened to them: killed, shot, suspended, transferred, arrested or sacked. Case status and sources for each.',
+ h1='They exposed corruption in India. What happened to them?',
+ lead=f'{len(W)} officers, journalists and activists who exposed wrongdoing, and what followed. {WORDS[len(died)]} died. {WORDS[len(hurt)]} were shot, arrested, suspended, transferred or dismissed. One thing following another does not prove it was punishment, so each entry gives the official reason or the other side where one was reported.',
+ body=f"""<h2>Those who died</h2>{tab(died)}<h2>Those who paid in other ways</h2>{tab(hurt)}
+<section><h2>What the cases show</h2><ul><li><b>Two of the {WORDS[len(died)].lower()} deaths led to convictions that we could confirm.</b> One ended in acquittals, one is before a court, one was ruled an accident, and we found no outcome for one.</li><li><b>Cases against the person who spoke up often fell away.</b> Pawan Jaiswal was cleared by police, Ashok Khemka’s charge sheet was dropped, and the Supreme Court quashed charges against Dr Anand Rai.</li><li><b>It is not one party or one state.</b> The cases come from nine states and Jammu and Kashmir, under governments of different parties.</li></ul></section>
+{ent(died)}{ent(hurt)}
+<section><h2>RTI activists killed since 2025</h2><p>We track {N} more people on a separate page: <a href="/rti-activists-killed/">RTI activists killed in India, 2025 to 2026</a>.</p></section>""",
+ faq=[('Does India have a law to protect whistleblowers?',f'There is a law, but it is not in force. The Whistle Blowers Protection Act got the President’s assent on 9 May 2014. In December 2025 the government said it still needed amendments. ({L(OUT,"Outlook")})'),
+  ('How were these cases chosen?','Each has at least two published sources, and the person had raised a specific complaint about corruption or misuse of public resources. Many more cases exist. We left out those we could find in only one report.')]))
 ABOUT=dict(slug='about',crumb='About IndiaWatch',type='AboutPage',
  title='About IndiaWatch.net: What We Track and How We Source It',
  desc='IndiaWatch.net is an independent website tracking corruption cases, RTI activists killed and public accountability in India. How entries are chosen, sourced and worded.',
  h1='About IndiaWatch',
  lead='IndiaWatch (indiawatch.net) is an independent website that tracks corruption and public accountability in India. It carries no ads and has no paywall.',
- body='''<section><h2>What we track</h2><ul><li><a href="/corruption-cases/">New corruption cases</a> brought by agencies such as the CBI and the ED, and audit findings.</li><li><a href="/politicians-corruption-cases/">Where cases against politicians stand</a>, across parties.</li><li><a href="/rti-activists-killed/">RTI activists who were killed</a>, and what they had asked about.</li><li>Elections, dissent, tax and state budgets, on the <a href="/">homepage</a>.</li></ul></section>
+ body='''<section><h2>What we track</h2><ul><li><a href="/corruption-cases/">New corruption cases</a> brought by agencies such as the CBI and the ED, and audit findings.</li><li><a href="/politicians-corruption-cases/">Where cases against politicians stand</a>, across parties.</li><li><a href="/rti-activists-killed/">RTI activists who were killed</a>, and what they had asked about.</li><li><a href="/whistleblowers-india/">Whistleblowers</a> who were killed, suspended, transferred or arrested.</li><li>Elections, dissent, tax and state budgets, on the <a href="/">homepage</a>.</li></ul></section>
 <section><h2>How entries are written</h2><ul><li>Entries link to the reports they rely on, so you can check them.</li><li>An allegation is called an allegation. An arrest or a charge is not a conviction.</li><li>Where the accused or the government has replied and the reply was reported, we aim to include it.</li><li>Lists may be incomplete. Each topic page shows the date it was last updated.</li></ul></section>
 <section><h2>Other sites with similar names</h2><p>IndiaWatch.net is not connected with other websites or companies that use the name India Watch.</p></section>''',faq=[])
 P.append(ABOUT)
