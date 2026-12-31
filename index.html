@@ -100,8 +100,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@300;400;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=optional" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@300;400;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=optional"></noscript>
-<!-- Chart.js loaded eagerly so charts render immediately -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
 
 window._chartCallbacks = window._chartCallbacks || [];
@@ -2368,6 +2366,7 @@ body{font-size:14.5px;line-height:1.7}
 <tr><td><b>6 Jul 2026</b></td><td><b class="cw-h">NHAI Project Director, Shillong</b>Allegedly wanted ₹12 lakh to process a contractor’s ₹13.38 crore bill. The CBI says two associates were caught taking ₹4 lakh as an advance.<div class="cw-src"><a href="https://aninews.in/news/national/general-news/cbi-arrests-nhai-project-director-two-others-in-alleged-rs-12-lakh-bribery-case20260706200302/" target="_blank" rel="noopener">ANI</a> · <a href="https://www.thehawk.in/news/india/cbi-arrests-shillong-based-nhai-official-2-others-in-rs-12-lakh-bribe-case" target="_blank" rel="noopener">IANS / The Hawk</a></div></td><td><span class="cw-st">3 arrested</span></td></tr>
 </tbody></table></div>
 
+<p style="font-family:'Source Sans 3',sans-serif;font-size:14px;font-weight:700;padding:0 20px;margin:0 0 16px"><a href="/corruption-cases/" style="color:var(--accent);display:inline-block;padding:10px 0">Latest corruption cases: share or bookmark this list →</a></p>
 <div class="slabel" id="case-status">⚖ Big Names: Where Each Case Stands</div>
 <p class="cw-intro">Politicians from several parties, and one former judge. Only cases whose status we could check are listed.</p>
 <div class="ctable-outer" style="margin:6px 20px 16px"><table class="ctable cw-t">
@@ -2384,6 +2383,7 @@ body{font-size:14.5px;line-height:1.7}
 <tr><td><b class="cw-h">Justice Yashwant Varma (former judge)</b><span class="cw-mut">Judiciary</span></td><td>Burnt cash at official residence</td><td>Resigned in Apr 2026. A parliamentary inquiry committee later held the allegations proved. In Nov 2026 he told MPs he is innocent and that the process has no purpose now. We found no report of a final vote.<div class="cw-src"><a href="https://www.theweek.in/news/india/2026/08/12/justice-varma-impeachment-inquiry.html" target="_blank" rel="noopener">The Week</a> · <a href="https://www.thedailyjagran.com/india/news/cash-discovery-row-justice-yashwant-varma-writes-to-mps-says-impeachment-proceedings-infructuous-after-his-resignation-10336960" target="_blank" rel="noopener">Daily Jagran</a></div></td><td><span class="cw-st">Resigned, denies wrongdoing</span></td></tr>
 </tbody></table></div>
 
+<p style="font-family:'Source Sans 3',sans-serif;font-size:14px;font-weight:700;padding:0 20px;margin:0 0 16px"><a href="/politicians-corruption-cases/" style="color:var(--accent);display:inline-block;padding:10px 0">Politicians’ corruption cases: full page →</a></p>
 <div class="slabel" id="rti-activists">🕯 RTI Activists Killed, 2024 to 2026</div>
 <p class="cw-intro">They used the Right to Information Act to ask how public money and land were being used. The last column matters: in some of these cases police say the motive had nothing to do with RTI work.</p>
 <div class="ctable-outer" style="margin:6px 20px 8px"><table class="ctable cw-t">
@@ -2406,6 +2406,7 @@ body{font-size:14.5px;line-height:1.7}
   </ul>
 </div>
 
+<p style="font-family:'Source Sans 3',sans-serif;font-size:14px;font-weight:700;padding:0 20px;margin:0 0 16px"><a href="/rti-activists-killed/" style="color:var(--accent);display:inline-block;padding:10px 0">RTI activists killed in India: full page →</a></p>
 <div class="slabel" style="margin-top:12px">📜 The Rules on Investigating Officials</div>
 <div style="padding:6px 20px 14px">
   <ul class="buls">
@@ -4241,6 +4242,7 @@ Democracy's press freedom rests on one axiom: the government and the press are a
 
 
 <footer>
+ <nav aria-label="Topic pages" style="line-height:2.6;margin-bottom:10px"><a href="/corruption-cases/">Latest corruption cases</a> &nbsp;·&nbsp; <a href="/politicians-corruption-cases/">Politicians’ corruption cases</a> &nbsp;·&nbsp; <a href="/rti-activists-killed/">RTI activists killed</a> &nbsp;·&nbsp; <a href="/gyanesh-kumar-supreme-court-case/">Gyanesh Kumar case</a> &nbsp;·&nbsp; <a href="/upi-merchant-fee/">UPI merchant fee</a></nav>
  &copy; 2026 IndiaWatch &nbsp;·&nbsp; Truth &nbsp;·&nbsp; Accountability &nbsp;·&nbsp; Transparency &nbsp;·&nbsp;
  Sources: <a href="https://www.livelaw.in" target="_blank">LiveLaw</a> &nbsp;·&nbsp;
  <a href="https://indiankanoon.org" target="_blank">IndianKanoon</a> &nbsp;·&nbsp;
@@ -4489,9 +4491,6 @@ document.addEventListener('DOMContentLoaded', () => setTimeout(injectCardShares,
     checkScroll();
   }
 
-  const today = new Date().toISOString().slice(0, 10);
-  const m1 = document.getElementById('meta-last-modified');
-  if (m1) m1.setAttribute('content', today);
 })();
 
 function copyPageLink() {
@@ -5596,15 +5595,7 @@ window.addEventListener('load', attachXShareButtons);
   "alternateName": "India Watch",
   "url": "https://indiawatch.net/",
   "description": "IndiaWatch tracks court judgements, corruption, exchange rates, and political accountability in India — sourced from official records, CAG audits, and verified news.",
-  "inLanguage": "en-IN",
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": {
-      "@type": "EntryPoint",
-      "urlTemplate": "https://indiawatch.net/?q={search_term_string}"
-    },
-    "query-input": "required name=search_term_string"
-  }
+  "inLanguage": "en-IN"
 }
 </script>
 <script type="application/ld+json">
