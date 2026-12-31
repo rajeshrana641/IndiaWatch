@@ -101,3 +101,40 @@ if __name__=='__main__':
     for e in EXAMS: by[e[2]]=by.get(e[2],0)+e[3]
     print(sorted(by.items(),key=lambda x:-x[1]))
     print('protest',P_LOW,P_HIGH)
+
+# ---------- Voter-list revision (SIR): names in lakh, before / draft roll / final roll. Net change, so new voters are included. ----------
+_BS=('Business Standard','https://www.business-standard.com/india-news/how-much-did-india-s-voter-rolls-shrink-after-sir-state-wise-analysis-126072000267_1.html')
+_DH=('Deccan Herald on the draft lists','https://www.deccanherald.com/amp/story/india%2Fsir-20-nearly-65-crore-electors-removed-from-draft-rolls-of-12-states-union-territories-3855247')
+VOTERS=[
+['Bihar','br',789,724,742,'30 Sep 2025',[('The Tribune','https://www.tribuneindia.com/news/india/bihar-voter-count-drops-to-7-42-cr-65-lakh-deleted-21-lakh-added-during-sir/amp'),_BS],''],
+['Gujarat','gj',508.43,434.70,440.31,'17 Feb 2026',[('News On AIR','https://www.newsonair.gov.in/election-commission-of-india-releases-final-electoral-roll-for-gujarat'),_BS],''],
+['Rajasthan','rj',546.6,504.7,515.2,'21 Feb 2026',[_BS,_DH],''],
+['Madhya Pradesh','mp',574.06,531.32,539.81,'21 Feb 2026',[('Republic','https://www.republicworld.com/india/election-commission-releases-sir-snapshot-for-9-states-and-union-territories-shows-net-decline-in-electors'),_DH],''],
+['Chhattisgarh','ct',212.31,184.96,187.31,'21 Feb 2026',[('News On AIR','https://www.newsonair.gov.in/election-commission-publishes-chhattisgarhs-final-electoral-roll'),_BS],''],
+['Kerala','kl',278.51,254.42,269.54,'21 Feb 2026',[_BS,_DH],''],
+['Tamil Nadu','tn',641.15,543.77,567,'23 Feb 2026',[_BS,('News On AIR','https://www.newsonair.gov.in/tamil-nadu-draft-electoral-roll-released-after-sir')],''],
+['West Bengal','wb',766.4,708.2,677.4,'28 Feb 2026, then hearings',[_BS,_DH],'Here the list shrank again after the draft, as disputed names went to hearings.'],
+['Uttar Pradesh','up',1544,1255.56,1339.85,'10 Apr 2026',[('News On AIR','https://www.newsonair.gov.in/uttar-pradesh-electorate-grows-by-over-84-lakh-after-completion-of-sir-exercise'),('ThePrint','https://theprint.in/india/final-uttar-pradesh-sir-numbers-are-out-2-04-crore-names-deleted-over-13-of-voters/2901554')],''],
+['Odisha','or',334,313.87,316.33,'21 Sep 2026',[('Odisha Bytes','https://odishabytes.com/sir-odisha-final-electoral-roll-with-3-16-crore-voters-published/'),('Deccan Chronicle','https://www.deccanchronicle.com/nation/odisha-final-electoral-roll-records-316-crore-electors-after-sir-1989495')],''],
+['Uttarakhand','ut',79.61,71.34,71.59,'3 Oct 2026',[('ETV Bharat','https://www.etvbharat.com/en/bharat/uttarakhand-sir-campaign-adds-129-872-new-electors-removes-104-708-enn26100302873'),('The Hill Story','https://thehillstory.in/story/uttarakhand-sir-final-electoral-roll-2026')],''],
+['Punjab','pb',214.61,193.94,201.01,'12 Oct 2026',[('PTI, The Federal','https://thefederal.com/category/states/north/punjab/sir-cuts-punjabs-electoral-roll-by-1360-lakh-to-201-crore-voters-259351'),('Free Press Journal','https://www.freepressjournal.in/india/punjab-final-voter-list-released-ahead-of-2027-assembly-polls-elector-count-falls-by-136-lakh')],''],
+['Karnataka','ka',554.32,446.36,455.00,'27 Oct 2026',[('The Week','https://www.theweek.in/news/india/2026/10/27/karnataka-final-electorate-count-2026.html'),('IANS','https://www.thehawk.in/news/india/karnataka-final-electoral-roll-published-with-455-crore-voters-after-sir-over-99-lakh-names-dropped')],''],
+['Andhra Pradesh','ap',416.28,371.38,378.10,'22 Dec 2026',[('The South First','https://thesouthfirst.com/andhrapradesh/andhra-final-electoral-rolls-after-sir-electorate-trimmed-by-38-17-lakh-voters-9-71-lakh-votes-added/'),('ETV Bharat','https://www.etvbharat.com/en/state/andhra-pradeshs-final-voters-list-records-3-dot-78-crore-voters-after-sir-nearly-38-lakh-fewer-than-earlier-enn26122207535')],''],
+['Telangana','tg',338.26,264.87,270.35,'22 Dec 2026',[('NewsMeter','https://newsmeter.in/regional/telangana/sir-telangana-electorate-shrinks-by-6791-lakh-to-270-crore-after-voter-roll-revision-781821'),('KP IAS Academy','https://kpiasacademy.com/telangana-publishes-final-electoral-roll-sir-2026/')],''],
+['Haryana','hr',206.56,172.73,174.42,'22 Dec 2026',[('The Statesman','https://www.thestatesman.com/india/haryanas-electoral-rolls-shrink-by-32-lakh-after-sir-women-register-sharper-decline-than-men-1503677425.html'),('Sabrang on the draft','https://sabrangindia.in/sir-phase-3-1-58-crore-names-deleted-from-draft-rolls-across-12-states-and-uts/')],''],
+['Jharkhand','jh',264,221,230.44,'29 Dec 2026',[('PTI, Deccan Herald','https://www.deccanherald.com/india/jharkhand/jharkhand-sir-final-electoral-roll-lists-230-crore-voters-4527-lakh-names-deleted-4271284'),('The Federal','https://thefederal.com/category/states/east/jharkhand/jharkhand-final-electoral-roll-230-crore-voters-sir-deletions-267853')],''],
+]
+VB=sum(v[2] for v in VOTERS); VF=sum(v[4] for v in VOTERS)
+_GZ=('The 2023 Act','https://egazette.gov.in/WriteReadData/2023/250952.pdf'); _LF=('The Leaflet','https://theleaflet.in/due-process/parliament-clears-new-election-commissioner-bill-that-removes-cji-from-the-appointment-committee')
+_SO=('Supreme Court Observer','https://www.scobserver.in/cases/jaya-thakur-v-union-of-india-challenges-to-the-appointments-of-election-commissioners-act-2023-eci/')
+# who sits in each chair: [role, line under it, side g=government n=not government]; votes held by the government side
+REFEREE=[
+['Until March 2023','The government chose alone',[['Government','chose the name','g'],None,None],'The President appointed Election Commissioners on the government’s advice. No law laid down how they should be picked.',[('PRS Legislative Research','https://prsindia.org/billtrack/prs-products/prs-legislative-brief-4256'),_SO]],
+['2 March 2023','Supreme Court: share the choice',[['Prime Minister','','g'],['Opposition leader','in the Lok Sabha','n'],['Chief Justice','of India','n']],'Five judges said a panel of three should advise on appointments until Parliament made a law.',[_SO,_LF]],
+['December 2023','New law: a minister replaces the Chief Justice',[['Prime Minister','','g'],['Opposition leader','in the Lok Sabha','n'],['Cabinet minister','picked by the PM','g']],'Parliament passed its own law. The Prime Minister and a minister he picks now hold two of the three seats, so they can outvote the opposition leader.',[_GZ,_LF]],
+['17 February 2025','The new panel picks Gyanesh Kumar',[['Narendra Modi','Prime Minister','g'],['Rahul Gandhi','objected in writing','n'],['Amit Shah','minister','g']],'Rahul Gandhi asked them to wait, because the Supreme Court was about to hear a challenge to the law. The appointment went ahead that night. The court has still not ruled on whether the law is valid.',[('Scroll','https://scroll.in/latest/1079285/gyanesh-kumar-named-chief-poll-commissioner-overruling-rahul-gandhis-dissent'),('Business Today','https://businesstoday.in/india/story/disrespectful-discourteous-rahul-gandhis-dissent-note-opposes-new-cec-appointment-465038-2025-02-18')]],
+]
+# politicians: start of the name in the homepage table -> label on the stairs, step (0 left the stairs, 1 arrest, 2 chargesheet, 3 trial, 4 verdict), highest step before leaving, people, tag
+STAIRS={'Arvind Kejriwal':['Kejriwal, Sisodia',0,2,2,'Discharged; CBI has appealed'],'Justice Yashwant':['Justice Varma',0,0,1,'Resigned after inquiry'],'Chandru Lamani':['Lamani',1,1,1,''],'Sonia Gandhi':['Sonia, Rahul',2,2,2,''],'B. Nagendra':['Nagendra',2,2,1,''],'Mahesh Joshi':['Joshi',2,2,1,''],'Lalu Prasad':['Lalu Yadav',3,3,1,''],'Hemant Soren':['Soren',3,3,1,''],'Rabri Devi':['Rabri, Tejashwi',3,3,2,'']}
+CANDLE_YEAR={'Ashok Khemka':2012}
+CANDLE_NAME={'Deepak Patil Chandori':'Chandori'}

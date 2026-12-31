@@ -12,7 +12,7 @@ const css=`.iwv{--k:#1c1917;--m:#5c5348;--l:#ddd5c9;--c:#fff;--a:#95483f;--o:#c2
 .iwv .card{border:1px solid var(--l);border-radius:10px;padding:12px 16px;margin:12px 0 0;min-height:112px}.iwv .card h3{font:700 19px/1.3 Lora,Georgia,serif;margin:0 0 4px;color:var(--k)}.iwv .card p{margin:0 0 4px;max-width:none}.iwv .n b,.iwv .yr{word-spacing:-.12em}.iwv a{color:var(--a)}
 .iwv .sheet{background:var(--paper);border:1px solid var(--l);border-radius:10px;padding:10px;position:relative;overflow:hidden}.iwv .stamp{position:absolute;left:50%;top:44%;border:5px solid var(--a);color:var(--a);background:var(--paper);border-radius:10px;padding:8px 18px;text-align:center;pointer-events:none;opacity:0;max-width:92%;width:max-content}.iwv .stamp b{display:block;font:800 30px/1.1 'Source Sans 3',system-ui,sans-serif;letter-spacing:3px}.iwv .stamp span{font-weight:700;font-size:16px;line-height:1.25;display:block}
 .iwv .tx{font:600 15px 'Source Sans 3',system-ui,sans-serif;fill:var(--k)}.iwv .tm{font:15px 'Source Sans 3',system-ui,sans-serif;fill:var(--m)}.iwv .bn{cursor:pointer}
-@media(max-width:600px){.iwv .yr{font-size:40px;min-width:92px}.iwv .yr.w{min-width:150px}.iwv .n b{font-size:21px}.iwv .top{gap:6px 18px}.iwv .stamp b{font-size:23px}.iwv .stamp{padding:6px 12px}}`;
+@media(max-width:760px){.iw-jump~.iwv .ctl{top:62px}}@media(max-width:600px){.iwv .yr{font-size:40px;min-width:92px}.iwv .yr.w{min-width:150px}.iwv .n b{font-size:21px}.iwv .top{gap:6px 18px}.iwv .stamp b{font-size:23px}.iwv .stamp{padding:6px 12px}}`;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 const E=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
 const cr=v=>{v=Math.round(v);return v>=1e5?'₹'+(v/1e5).toFixed(v>=1e7?1:2)+' lakh crore':'₹'+v.toLocaleString('en-IN')+' crore'};
@@ -138,6 +138,101 @@ protest(root){
     yr.textContent=X[j][0];b1.textContent=num(Math.round(lo));b2.textContent=num(Math.round(hi));
     if(shown!==j){shown=j;const e=X[j];card.innerHTML=`<h3>${e[0]}: ${e[1]}</h3><p><b>${e[3]===e[4]?num(e[3]):num(e[3])+' to '+num(e[4])} held.</b> ${e[5]}</p><p style="font-size:14px">${e[6].map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(' · ')}</p>`}
   });
+},
+/* 6. voter lists: 100 names on the old list, some rubbed out, some written back */
+voters(root){
+  const X=D.voters,N=X.length,small=root.clientWidth<600,W=small?430:940,H=small?690:560,c1=v=>v>=100?(v/100).toFixed(2)+' crore':v.toFixed(1)+' lakh';
+  const net=X.map(e=>e[2]-e[4]),pct=(e,i)=>Math.round((e[2]-e[i])/e[2]*100),tot=net.reduce((a,b)=>a+b,0);
+  root.innerHTML=`<div class="top"><div class="yr w" style="min-width:min(100%,290px)"></div><div class="n"><b></b><span>fewer names so far</span></div><div class="n"><b></b><span>states done</span></div></div><div class="stage"><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="In 17 large states the final voter lists have ${c1(tot)} fewer names than before the revision. Tap a state for its numbers."></svg></div><div class="lg"><span><i style="background:var(--dk)"></i>Still on the list</span><span><i style="border:1.5px dashed var(--a)"></i>No longer there</span><span><i style="background:var(--b)"></i>Added after the draft list</span><span><i style="background:var(--gold)"></i>On the map: final list due 1 February</span></div><div class="card" aria-live="polite"></div>`;
+  const svg=root.querySelector('svg'),C=small?20:10,cw=small?20.6:43,rh=small?40:49,ox=small?9:8,oy=small?46:52,z=small?.92:1.12;
+  const cap=E('text',{class:'tx',x:ox,y:small?20:24,style:`font-size:${small?17:19}px`},svg),P='M-7.500 14v-10a7.500 7.500 0 0 1 15 0v10z',f=[];
+  for(let i=0;i<100;i++){const g=E('g',{transform:`translate(${ox+cw/2+(i%C)*cw} ${oy+rh/2+Math.floor(i/C)*rh}) scale(${z})`},svg);
+    const o=E('g',{fill:'none',stroke:'var(--a)','stroke-width':1.2,'stroke-dasharray':'2.500 2.500'},g);E('circle',{cy:-10.5,r:5},o);E('path',{d:P},o);
+    const s=E('g',{},g);E('circle',{cy:-10.5,r:5.4},s);E('path',{d:P},s);f.push({o,s})}
+  const mg=E('g',{transform:small?'translate(24 262) scale(.61)':'translate(458 4) scale(.79)'},svg),mp={},lab=E('g',{},mg),byId={};X.forEach((e,j)=>byId[e[1]]=j);
+  fetch('/assets/india-map.json').then(r=>r.json()).then(M=>{for(const k in M){const j=byId[k],p=E('path',{d:M[k].d,stroke:'var(--c)','stroke-width':1.2,fill:'var(--l)'},mg);mg.insertBefore(p,lab);mp[k]=p;if(j!=null){p.setAttribute('class','bn');p.setAttribute('tabindex',0);p.setAttribute('role','button');p.setAttribute('aria-label',`${X[j][0]}, ${pct(X[j],4)} in every 100 fewer`);const go=()=>root.go(j+1);p.onclick=go;p.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go()}};
+      const off={hr:[-6,4],ut:[6,2],pb:[-2,0],kl:[-24,8],wb:[8,26],tg:[0,0]}[k]||[0,0],t=E('text',{class:'tx',x:M[k].c[0]+off[0],y:M[k].c[1]+off[1]+6,'text-anchor':'middle',style:`font-size:${small?23:19}px;pointer-events:none;paint-order:stroke;stroke:var(--c);stroke-width:4px`},lab);t.textContent=pct(X[j],4)+'%';t.style.opacity=0;mp['t'+k]=t}}
+    ['mh','dl'].forEach(k=>mp[k]&&mp[k].setAttribute('fill','var(--gold)'));draw(last)}).catch(()=>{});
+  const [b1,b2]=root.querySelectorAll('.n b'),yr=root.querySelector('.yr'),card=root.querySelector('.card');let shown=-1,last=0;yr.style.fontSize=small?'32px':'40px';
+  function draw(t){last=t;const j=cl(Math.ceil(t-1e-6)-1,0,N-1),e=X[j],q=t<=0?0:t-j,gd=pct(e,3),gf=pct(e,4),A=cl((q-.14)/.36,0,1),B=cl((q-.6)/.22,0,1);
+    yr.textContent=e[0];cap.textContent=`Of every 100 names on ${e[0]}’s old list`;let s=0;for(let i=0;i<j;i++)s+=net[i];b1.textContent=c1(s+net[j]*cl((q-.14)/.68,0,1));b2.textContent=(j+(q>=.82?1:0))+' of '+N;
+    for(let i=0;i<100;i++){const k=99-i,p=f[i];let v=1,col='var(--dk)',up=0;if(k<gd){const r=cl(A*(gd+3)-(gd-1-k)*1-0,0,3)/3;v=1-r;up=-16*r;if(k>=gf){const w=cl(B*(gd-gf+2)-(k-gf),0,1);if(w>0){v=w;up=-10*(1-w);col='var(--b)'}}}else if(k<gf){const r=cl(B*(gf-gd+2)-(k-gd),0,1);v=1-r;up=-16*r}
+      p.s.setAttribute('opacity',v.toFixed(2));p.s.setAttribute('fill',col);p.s.setAttribute('transform',up?`translate(0 ${up.toFixed(1)})`:'');p.o.setAttribute('opacity',v<.99?1:0)}
+    X.forEach((x,i)=>{const p=mp[x[1]];if(!p)return;const on=i<j||(i===j&&q>0);p.setAttribute('fill',on?'var(--a)':'var(--l)');p.setAttribute('fill-opacity',on?(.22+.78*pct(x,4)/20*(i===j?cl(q/.8,.2,1):1)).toFixed(2):1);p.setAttribute('stroke',i===j?'var(--k)':'var(--c)');p.setAttribute('stroke-width',i===j?2.5:1.2);if(i===j&&shown!==j)mg.insertBefore(p,lab);mp['t'+x[1]].style.opacity=i<j||(i===j&&q>=.82)?1:0});
+    if(shown!==j){shown=j;card.innerHTML=`<h3>${e[0]}: ${gf} in every 100 fewer</h3><p>Before: <b>${c1(e[2])}</b>. Draft list: ${c1(e[3])}. Final list, ${e[5]}: <b>${c1(e[4])}</b>. ${e[7]}</p><p style="font-size:14px">${e[6].map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(' · ')}</p>`}
+  }
+  rig(root,N,t=>X[cl(Math.ceil(t-1e-6)-1,0,N-1)][0],()=>2700,draw);
+},
+/* 7. who picks the referee: three chairs, people walk in and out */
+referee(root){
+  const X=D.referee,N=X.length-1,small=root.clientWidth<600,W=small?430:940,H=small?330:380,cx=small?[74,215,356]:[210,470,730],z=small?1.15:1.6,fl=small?212:252;
+  const word=['The government alone','1 vote in 3','2 votes in 3','2 votes in 3'];
+  root.innerHTML=`<div class="top"><div class="yr w" style="min-width:min(100%,300px)"></div><div class="n"><b></b><span>held by the government side</span></div></div><div class="stage"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Three chairs. The Supreme Court gave one each to the Prime Minister, the opposition leader and the Chief Justice in March 2023. In December 2023 a new law replaced the Chief Justice with a minister."></svg></div><div class="lg"><span><i style="background:var(--o)"></i>Government side</span><span><i style="background:var(--b)"></i>Not in the government</span><span><i style="border:1.5px dashed var(--g)"></i>No seat</span></div><div class="card" aria-live="polite"></div>`;
+  const svg=root.querySelector('svg'),tt=E('text',{class:'tx',x:W/2,y:small?24:30,'text-anchor':'middle',style:`font:700 ${small?19:24}px Lora,Georgia,serif`},svg);
+  cx.forEach(x=>{const g=E('g',{transform:`translate(${x} ${fl}) scale(${z})`},svg);g.dataset.c=1;E('rect',{x:-30,y:-88,width:60,height:88,rx:14,fill:'var(--paper)',stroke:'var(--g)','stroke-width':1.5,class:'ch'},g)});
+  const ch=[...svg.querySelectorAll('.ch')],ppl=X.map((s,i)=>s[2].map((r,k)=>{if(!r)return null;const g=E('g',{},svg),col=r[2]==='g'?'var(--o)':'var(--b)';E('circle',{cy:-62,r:13,fill:col},g);E('path',{d:'M-24 -4v-20a24 22 0 0 1 48 0v20z',fill:col},g);return{g,r}}));
+  const table=E('rect',{x:small?14:90,y:fl-4,width:small?402:760,height:small?16:20,rx:5,fill:'var(--dk)'},svg);
+  const nm=cx.map(x=>[0,1].map(l=>E('text',{class:l?'tm':'tx',x,y:fl+(small?42:52)+l*(small?21:25),'text-anchor':'middle',style:`font-size:${small?(l?15:16.5):(l?17:20)}px`},svg)));
+  const vt=cx.map((x,k)=>{const g=E('g',{transform:`translate(${x+(small?34:48)} ${fl-(small?96:134)})`},svg),c=E('circle',{r:small?17:20},g),t=E('text',{y:7,'text-anchor':'middle',style:`font:800 ${small?19:22}px 'Source Sans 3',sans-serif;fill:#fff`},g);return{g,c,t}});
+  const yr=root.querySelector('.yr'),b1=root.querySelector('.n b'),card=root.querySelector('.card');yr.style.fontSize=small?'29px':'38px';let shown=-1;
+  const same=(a,b)=>a&&b&&a[2]===b[2];
+  const put=(p,k,dx,o)=>{p.g.setAttribute('transform',`translate(${(cx[k]+dx).toFixed(1)} ${(fl-(dx?Math.abs(Math.sin(dx/14))*5:0)).toFixed(1)}) scale(${z})`);p.g.setAttribute('opacity',o.toFixed(2))};
+  rig(root,N,t=>X[Math.round(t)][0]+', '+X[Math.round(t)][1],()=>4200,t=>{
+    const i=Math.min(N,Math.floor(t+1e-6)),f=i>=N?0:cl((t-i-.55)/.45,0,1),s=f>.5?i+1:i,S=X[s];
+    ppl.forEach(r=>r.forEach(p=>p&&p.g.setAttribute('opacity',0)));
+    cx.forEach((x,k)=>{const a=ppl[i][k],b=i<N&&ppl[i+1][k],far=small?170:260;if(f===0||(b&&a&&same(a.r,b.r))){if(a)put(a,k,0,1)}else{if(a)put(a,k,ease(cl(f/.5,0,1))*far,1-cl(f/.5,0,1));if(b)put(b,k,(1-ease(cl((f-.45)/.55,0,1)))*far,cl((f-.45)/.3,0,1))}
+      const r=S[2][k];ch[k].setAttribute('stroke-dasharray',r?'0':'5 5');nm[k][0].textContent=r?r[0]:'';nm[k][1].textContent=r?r[1]:'';
+      const v=s===N&&f===0||s===N&&f>.9;vt[k].g.setAttribute('opacity',v?1:0);vt[k].c.setAttribute('fill',r&&r[2]==='g'?'var(--o)':'var(--b)');vt[k].t.textContent=r&&r[2]==='g'?'✓':'✕'});
+    yr.textContent=S[0];tt.textContent=S[1];b1.textContent=word[s];
+    if(shown!==s){shown=s;card.innerHTML=`<h3>${S[0]}: ${S[1]}</h3><p>${S[3]}</p><p style="font-size:14px">${S[4].map(q=>`<a href="${q[1]}" target="_blank" rel="noopener">${q[0]}</a>`).join(' · ')}</p>`}
+  });
+},
+/* 8. the court stairs: each politician climbs to where the case stands today */
+stairs(root){
+  const X=D.stairs,N=X.length,small=root.clientWidth<600,W=small?430:940,H=small?640:560,nm=['','Arrested','Chargesheet filed','On trial','Verdict'];
+  root.innerHTML=`<div class="top"><div class="n"><b></b><span>arrested or chargesheeted</span></div><div class="n"><b></b><span>on trial</span></div><div class="n"><b></b><span>with a verdict</span></div></div><div class="stage"><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Court stairs. Of nine cases, one is at arrest, three at chargesheet, three on trial, none has a verdict, and two left the stairs."></svg></div><div class="lg"><span><i style="background:var(--a)"></i>Now showing</span><span><i style="background:var(--dk)"></i>Others</span><span>Tap a person for the case. A charge is not a conviction.</span></div><div class="card" aria-live="polite"></div>`;
+  const svg=root.querySelector('svg'),sw=small?0:W/4,st=[1,2,3,4].map(i=>small?{x:(i-1)*26,y:H-6-i*118,w:W-(i-1)*26,h:118}:{x:(i-1)*sw,y:H-(i-1)*92-96,w:sw,h:(i-1)*92+96});
+  st.forEach((s,i)=>{E('rect',{x:s.x+1,y:s.y,width:s.w-2,height:small?s.h:s.h+2,fill:'var(--paper)',stroke:'var(--l)','stroke-width':1.5},svg);const t=E('text',{class:'tx',x:s.x+(small?10:s.w/2),y:s.y+(small?22:82),'text-anchor':small?'start':'middle',style:`font:700 ${small?17:20}px Lora,Georgia,serif`},svg);t.textContent=(i+1)+'. '+nm[i+1]});
+  const v=st[3],em=E('text',{class:'tm',x:small?v.x+10:v.x+v.w/2,y:small?v.y+48:v.y-24,'text-anchor':small?'start':'middle',style:`font-size:${small?16:18}px`},svg);em.textContent=small?'Nobody here in these cases':'Nobody here yet';
+  const bx=small?{x:2,y:2,w:W-4,h:142}:{x:4,y:6,w:410,h:178};E('rect',{x:bx.x,y:bx.y,width:bx.w,height:bx.h,rx:12,fill:'none',stroke:'var(--g)','stroke-width':1.5,'stroke-dasharray':'6 5'},svg);const bt=E('text',{class:'tx',x:bx.x+12,y:bx.y+(small?22:27),style:`font:700 ${small?17:20}px Lora,Georgia,serif`},svg);bt.textContent='Left the stairs';
+  const cnt={},tl={};X.forEach(p=>tl[p.s]=(tl[p.s]||0)+1);
+  X.forEach((p,i)=>{const k=cnt[p.s]=(cnt[p.s]||0)+1,n=tl[p.s];
+    if(p.s===0){p.tx=bx.x+bx.w*(k-.5)/n;p.ty=bx.y+(small?80:104)}else{const s=st[p.s-1];if(small){const w=(s.w-8)/3;p.tx=s.x+w*(n===1?.5:k-.5);p.ty=s.y+72}else{p.tx=s.x+s.w*(k-.5)/n;p.ty=s.y}}
+    const g=E('g',{class:'bn',tabindex:0,role:'button','aria-label':p.f+': '+p.t},svg);p.g=g;E('rect',{x:small?-55:-40,y:-56,width:small?110:80,height:small?98:112,fill:'transparent'},g);p.m=E('g',{},g);
+    const fig=x=>{E('circle',{cx:x,cy:-37,r:7.5},p.m);E('path',{d:`M${x-9.5} 0v-16a9.500 10 0 0 1 19 0v16z`},p.m)};p.p>1?(fig(-11),fig(11)):fig(0);
+    const L=p.k.split(', ');p.l=L.map((q,a)=>{const t=E('text',{class:'tx','text-anchor':'middle',y:(small?19:22)+a*(small?17:19),style:`font-size:${small?15:16}px`},g);t.textContent=q+(a<L.length-1?',':'');return t});
+    if(p.s===0){const t=E('text',{class:'tm','text-anchor':'middle',y:(small?19:22)+L.length*(small?17:19),style:`font-size:${small?14.5:15}px`},g);t.textContent=p.g0;p.l.push(t)}
+    const pk=()=>{root.go(i+1)};g.onclick=pk;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pk()}}});
+  const B=[...root.querySelectorAll('.n b')],card=root.querySelector('.card');let shown=-1;
+  const top=i=>i<=0?[small?-20:-30,H-8]:[st[i-1].x+(small?40:st[i-1].w*.5),st[i-1].y+(small?72:0)];
+  rig(root,N,t=>{const p=X[cl(Math.ceil(t-1e-6)-1,0,N-1)];return p.f+', '+p.t},()=>2300,t=>{
+    const j=cl(Math.ceil(t-1e-6)-1,0,N-1),q=t<=0?0:cl((t-j)/.72,0,1);let a=0,b=0;
+    X.forEach((p,i)=>{const on=i<j||(i===j&&t>0),e=i<j?1:i===j?q:0;p.g.style.display=on?'':'none';if(!on)return;
+      const H0=Math.max(1,p.h)+(p.s===0?1:0),u=e*H0,k=Math.min(H0-1,Math.floor(u)),f=u-k,A=p.s===0&&p.h===0?[bx.x+bx.w+40,p.ty]:top(k),Z=k===H0-1?[p.tx,p.ty]:top(k+1),y=lerp(A[1],Z[1],f)-Math.sin(Math.PI*f)*(p.s===0&&p.h===0?6:44);
+      p.g.setAttribute('transform',`translate(${lerp(A[0],Z[0],ease(f)).toFixed(1)} ${(e>=1?p.ty:y).toFixed(1)})`);p.m.setAttribute('fill',i===j?'var(--a)':'var(--dk)');p.l.forEach(l=>l.style.opacity=e>=1?1:0);if(e>=1){if(p.s===1||p.s===2)a++;if(p.s===3)b++}});
+    B[0].textContent=a;B[1].textContent=b;B[2].textContent=0;
+    if(shown!==j){shown=j;const p=X[j];card.innerHTML=`<h3>${p.f}: ${p.t}</h3><p style="color:var(--m);font-weight:600">${p.y} · ${p.c}</p><p>${p.d}</p><p style="font-size:14px">${p.r}</p>`}
+  });
+},
+/* 9. candles: one for each person who spoke up */
+candles(root){
+  const X=D.candles,N=X.length,small=root.clientWidth<600,C=small?4:11,cw=small?107:85,rh=small?132:190,R=Math.ceil(N/C),W=C*cw+(small?2:5),H=R*rh+12,died=X.filter(x=>x.d).length;
+  root.innerHTML=`<div class="top"><div class="yr"></div><div class="n"><b></b><span>died</span></div><div class="n"><b></b><span>shot, arrested, suspended, moved or sacked</span></div></div><div class="stage"><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${N} candles for ${N} people who exposed wrongdoing. ${died} have gone out because the person died. ${N-died} burn low."></svg></div><div class="lg"><span><i style="background:var(--g)"></i>Gone out: the person died</span><span><i style="background:var(--gold)"></i>Burning low: the person paid in other ways</span><span>Tap a candle for the story.</span></div><div class="card" aria-live="polite"></div>`;
+  const svg=root.querySelector('svg');E('rect',{width:W,height:H,rx:14,fill:'#1d1815'},svg);const gd=E('radialGradient',{id:'cg'},E('defs',{},svg));E('stop',{offset:0,'stop-color':'#ffc65c','stop-opacity':.5},gd);E('stop',{offset:1,'stop-color':'#ffc65c','stop-opacity':0},gd);
+  const k=small?1:1.35,FL='M0 -26c7 9 9 14 9 19a9 9 0 0 1 -18 0c0 -5 4 -9 9 -19z';
+  X.forEach((x,i)=>{const g=E('g',{class:'bn',tabindex:0,role:'button','aria-label':x.n+', '+x.y+': '+x.r,transform:`translate(${(i%C+.5)*cw+(small?1:2)} ${Math.floor(i/C)*rh+(small?92:138)})`},svg);x.g=g;
+    x.b=E('rect',{x:-cw/2+3,y:small?-86:-130,width:cw-6,height:rh-4,rx:8,fill:'#fff','fill-opacity':0,stroke:'#fff','stroke-opacity':0},g);const s=E('g',{transform:`scale(${k})`},g);
+    x.h=E('circle',{cy:-48,r:34,fill:'url(#cg)'},s);E('rect',{x:-9,y:-34,width:18,height:34,rx:2,fill:'#efe6d6'},s);E('path',{d:'M0 -34v-5',stroke:'#8d867d','stroke-width':1.6},s);
+    x.k=E('path',{d:'M0 -42c-6 -7 6 -11 0 -18c-5 -6 4 -9 1 -15',fill:'none',stroke:'#b9b0a5','stroke-width':2,'stroke-linecap':'round'},s);x.f=E('g',{transform:'translate(0 -36)'},s);E('path',{d:FL,fill:'#f0a32a'},x.f);E('path',{d:FL,fill:'#fff1c2',transform:'translate(0 -1) scale(.5)'},x.f);
+    const t=E('text',{'text-anchor':'middle',y:small?20:24,style:`font:600 ${small?16.5:14.5}px 'Source Sans 3',sans-serif;fill:#f3ece2;pointer-events:none`},g);t.textContent=x.k0;
+    const pk=()=>root.go(i+1);g.onclick=pk;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pk()}}});
+  const [b1,b2]=root.querySelectorAll('.n b'),yr=root.querySelector('.yr'),card=root.querySelector('.card');let shown=-1,ph=0;
+  rig(root,N,t=>{const x=X[cl(Math.ceil(t-1e-6)-1,0,N-1)];return x.n+', '+x.y},()=>1900,t=>{
+    ph+=.09;const j=cl(Math.ceil(t-1e-6)-1,0,N-1),q=t<=0?0:t-j;let a=0,b=0;
+    X.forEach((x,i)=>{const e=i<j?1:i===j?cl((q-.25)/.4,0,1):0,sz=x.d?1-e:1-.52*e,w=calm?0:Math.sin(ph*2+i*1.7);x.f.setAttribute('transform',`translate(0 -36) rotate(${(w*3+(x.d?0:e*16)).toFixed(1)}) scale(${(sz*(1+w*.03)).toFixed(3)} ${(sz*(1+w*.07)).toFixed(3)})`);x.f.setAttribute('opacity',sz<.03?0:1);x.h.setAttribute('opacity',(x.d?1-e:1-.6*e).toFixed(2));x.k.setAttribute('opacity',x.d?(e*(i===j?.9:.38)).toFixed(2):0);const c=i===j&&t>0;x.b.setAttribute('fill-opacity',c?.1:0);x.b.setAttribute('stroke-opacity',c?.75:0);if(e>=1)x.d?a++:b++});
+    yr.textContent=X[j].y;b1.textContent=a;b2.textContent=b;
+    if(shown!==j){shown=j;const x=X[j];card.innerHTML=`<h3>${x.n}: ${x.r}</h3><p style="color:var(--m);font-weight:600">${x.m}</p><p><b>${x.u.startsWith('/rti')?'Known for':'Exposed'}:</b> ${x.e}</p><p><b>What happened:</b> ${x.w}</p><p><a href="${x.u}">Full story, case status and sources</a></p>`}
+  },true);
 }};
 window.iwViz=function(scope){(scope||document).querySelectorAll('.iwv[data-viz]:not([data-on])').forEach(r=>{if(!r.offsetParent)return;r.dataset.on=1;V[r.dataset.viz](r)})};
 window.iwViz();
