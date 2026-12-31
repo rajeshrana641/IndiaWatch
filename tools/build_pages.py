@@ -154,11 +154,12 @@ VIZ=lambda k:f'<div class="iwv" data-viz="{k}" data-v="{VV}"><noscript>The anima
 RUN=f'<script src="/assets/viz.js?v={VV}" defer></script>'
 SRC=lambda *a:'<p class="ad-src">Sources: '+' · '.join(X(u,t) for t,u in a)+'</p>'
 lakh=lambda v:f'{v/100:.2f} crore' if v>=100 else f'{v:g} lakh'
-VCSS="""<style>.iwv{padding:14px 20px}.iwv:not([data-on]){min-height:760px}main .iwv{padding:0 0 8px}.viz-h{padding:18px 20px 0}.viz-h h2{font:700 26px/1.25 Lora,Georgia,serif;margin:0 0 6px}.viz-h p{font:17px/1.5 'Source Sans 3',sans-serif;color:var(--muted,#5c5348);margin:0;max-width:70ch}details.viz-more{margin:8px 20px 24px;border-top:1px solid var(--border,#ddd5c9)}details.viz-more>summary{cursor:pointer;font:700 17px/1.4 'Source Sans 3',sans-serif;color:var(--accent,#8a3a31);padding:14px 0;min-height:44px}#pane-tax details.viz-more{margin:8px 0 24px}#pane-tax details.viz-more>summary{padding:14px 20px}.viz-more .ad-txt{padding:0!important}.viz-tb{overflow-x:auto}</style>"""
+VCSS="""<style>.viz-pg{margin:0 20px 16px;font:700 17px/1.4 'Source Sans 3',sans-serif}.viz-pg a{color:var(--accent,#8a3a31);display:inline-block;padding:10px 0}.iwv{padding:14px 20px}.iwv:not([data-on]){min-height:760px}main .iwv{padding:0 0 8px}.viz-h{padding:18px 20px 0}.viz-h h2{font:700 26px/1.25 Lora,Georgia,serif;margin:0 0 6px}.viz-h p{font:17px/1.5 'Source Sans 3',sans-serif;color:var(--muted,#5c5348);margin:0;max-width:70ch}details.viz-more{margin:8px 20px 24px;border-top:1px solid var(--border,#ddd5c9)}details.viz-more>summary{cursor:pointer;font:700 17px/1.4 'Source Sans 3',sans-serif;color:var(--accent,#8a3a31);padding:14px 0;min-height:44px}#pane-tax details.viz-more{margin:8px 0 24px}#pane-tax details.viz-more>summary{padding:14px 20px}.viz-more .ad-txt{padding:0!important}.viz-tb{overflow-x:auto}</style>"""
+PG={'EXAMS':('exam-paper-leaks-india','Full list of exam paper leaks in India since 2021'),'MONEY':('political-party-income-india','BJP and Congress income by year, with electoral bonds'),'DEBT':('state-debt-india','Debt of every Indian state, 2014 to 2026'),'RIGHTS':('protest-detentions-india','Protest detentions in India: numbers and sources')}
 def block(mark,h,p,k,more,label):
     global idx
     a0,a1=f'<!--{mark}:START-->',f'<!--{mark}:END-->'; assert idx.count(a0)==idx.count(a1)==1
-    idx=idx[:idx.index(a0)+len(a0)]+VCSS+f'<div class="viz-h"><h2>{h}</h2><p>{p}</p></div>\n'+VIZ(k)+(f'\n<details class="viz-more"><summary>{label}</summary>{more}</details>' if more else '')+idx[idx.index(a1):]
+    idx=idx[:idx.index(a0)+len(a0)]+VCSS+f'<div class="viz-h"><h2>{h}</h2><p>{p}</p></div>\n'+VIZ(k)+(f'\n<details class="viz-more"><summary>{label}</summary>{more}</details>' if more else '')+(f'\n<p class="viz-pg"><a href="/{PG[mark][0]}/">{PG[mark][1]} →</a></p>' if mark in PG else '')+idx[idx.index(a1):]
 tb=lambda head,rows:'<div class="viz-tb"><table class="ctable"><thead><tr>'+''.join(f'<th>{h}</th>' for h in head)+'</tr></thead><tbody>'+rows+'</tbody></table></div>'
 NLU='https://www.newslaundry.com/amp/story/2024/07/31/10-years-89-paper-leak-cases-48-retests-from-centre-to-states-few-plugs-for-a-leaky-record'
 EXTXT=f"""<div class="ad-txt"><h2>What this counts</h2>
@@ -227,10 +228,13 @@ main.wide{max-width:1080px}main.wide>*:not(#adani-viz):not(.iwv){max-width:820px
 GA=re.search(r"G-[A-Z0-9]{8,}",str(home))[0]
 strip=lambda h:text(BeautifulSoup(h,'html.parser'))
 esc=lambda t:html.escape(t,quote=True)
+IMG=lambda p:f"{BASE}/assets/og/{p['slug']}.png" if pathlib.Path(f"assets/og/{p['slug']}.png").exists() else BASE+'/og-image.png'
+DATA={'exam-paper-leaks-india':'2021/2026','state-debt-india':'2014/2026','political-party-income-india':'2014/2025','protest-detentions-india':'2026-10/2026-12','adani-contracts':'2014/2026'}
 for p in P:
     url=f"{BASE}/{p['slug']}/"
-    ld=[{"@context":"https://schema.org","@type":p.get("type","Article"),"headline":p['h1'],"description":p['desc'],"datePublished":p.get('pub','2026-12-31'),"dateModified":DATE,"inLanguage":"en-IN","image":f"{BASE}/og-image.png","mainEntityOfPage":url,"author":{"@type":"Organization","name":"IndiaWatch","url":BASE+"/"},"publisher":{"@type":"Organization","name":"IndiaWatch","url":BASE+"/","logo":{"@type":"ImageObject","url":BASE+"/logo.png"}}},
+    ld=[{"@context":"https://schema.org","@type":p.get("type","Article"),"headline":p['h1'],"description":p['desc'],"datePublished":p.get('pub','2026-12-31'),"dateModified":DATE,"inLanguage":"en-IN","image":IMG(p),"mainEntityOfPage":url,"author":{"@type":"Organization","name":"IndiaWatch","url":BASE+"/"},"publisher":{"@type":"Organization","name":"IndiaWatch","url":BASE+"/","logo":{"@type":"ImageObject","url":BASE+"/logo.png"}}},
         {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"IndiaWatch","item":BASE+"/"},{"@type":"ListItem","position":2,"name":p['crumb'],"item":url}]}]
+    if p['slug'] in DATA: ld.append({"@context":"https://schema.org","@type":"Dataset","name":p['h1'],"description":p['desc'],"url":url,"temporalCoverage":DATA[p['slug']],"spatialCoverage":"India","isAccessibleForFree":True,"creator":{"@type":"Organization","name":"IndiaWatch","url":BASE+"/"},"dateModified":DATE})
     faq='<section><h2>Common questions</h2>'+''.join(f'<h3>{q}</h3><p>{a}</p>' for q,a in p['faq'])+'</section>' if p['faq'] else ''
     more=''.join(f'<a href="/{o["slug"]}/">{o["crumb"]}</a>' for o in P if o is not p)
     out=f'''<!DOCTYPE html>
@@ -242,7 +246,7 @@ for p in P:
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:type" content="article"><meta property="og:site_name" content="IndiaWatch"><meta property="og:title" content="{esc(p['title'])}"><meta property="og:description" content="{esc(p['desc'])}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article"><meta property="og:site_name" content="IndiaWatch"><meta property="og:title" content="{esc(p['title'])}"><meta property="og:description" content="{esc(p['desc'])}"><meta property="og:url" content="{url}"><meta property="og:image" content="{IMG(p)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 <style>{CSS}</style>
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{GA}');</script>
@@ -261,3 +265,32 @@ for p in P:
     print(p['slug'],len(p['title']),len(p['desc']))
 urls=['/']+[f"/{p['slug']}/" for p in P]
 open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{DATE}</lastmod></url>\n' for u in urls)+'</urlset>\n')
+
+# ---------- search index for the site's own search box ----------
+SI=[]; seen=set(); cl=lambda t:re.sub(r'\s+',' ',t).strip()
+def add(t,x,u,g,r=''):
+    t=cl(t)[:110]; k=(t.lower(),u.split('#')[0])
+    if len(t)>2 and k not in seen: seen.add(k); SI.append([t,cl(x)[:260],u,g,r])
+for p in P:
+    u=f"/{p['slug']}/"; add(p['h1'],p['title']+' '+p['desc'],u,'Page')
+    b=BeautifulSoup(p['body'],'html.parser')
+    for sec in b.find_all('section',id=True):
+        h=sec.find(['h2','h3']); h and add(h.get_text(' '),sec.get_text(' '),u+'#'+sec['id'],p['crumb'])
+    for tr in b.select('tbody tr'):
+        c=[cl(td.get_text(' ')) for td in tr.find_all('td')]
+        if len(c)<2: continue
+        yr=re.fullmatch(r'(19|20)\d\d(-\d\d)?',c[0]); t=(c[1] if yr else c[0])
+        if p['slug']=='exam-paper-leaks-india' and len(c)>2: t=f'{c[1]}, {c[2]} ({c[0]})'
+        t=re.split(r'\s{2,}| Source',t)[0]
+        add(t,' '.join(c),u,p['crumb'],c[1] if yr else c[0])
+now=BeautifulSoup(open('index.html',encoding='utf8').read(),'html.parser')
+for pane,g in(('ec','Election Watch'),('rights','Rights and Dissent'),('tax','Tax'),('freebies','State debt and schemes'),('more','Bench, Media and More'),('corruption','Corruption Watch')):
+    for tr in now.select(f'#pane-{pane} tbody tr'):
+        c=[cl(td.get_text(' ')) for td in tr.find_all('td')]
+        if len(c)>1:
+            b=tr.find('b'); t=cl(b.get_text(' ')) if b and len(cl(b.get_text(' ')))>5 else c[0]
+            add(t if not re.fullmatch(r'[\d\- ]+|\w{3} \d{4}',t) else c[1],' '.join(c),'/#'+pane,g,c[0][:60])
+    for li in now.select(f'#pane-{pane} .rn li'): b=li.find('b'); add(b.get_text(),li.get_text(' '),'/#'+pane,g,cl(b.get_text())[:60])
+sj=json.dumps(SI,ensure_ascii=False,separators=(',',':')); open('assets/search.json','w',encoding='utf8').write(sj)
+h=open('index.html',encoding='utf8',newline='').read(); h=re.sub(r"search\.json\?v=\w*","search.json?v="+hashlib.md5(sj.encode()).hexdigest()[:8],h); open('index.html','w',encoding='utf8',newline='').write(h)
+print('search entries',len(SI),len(sj)//1024,'KB')
