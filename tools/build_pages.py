@@ -84,6 +84,15 @@ dict(slug='upi-merchant-fee',crumb='UPI merchant fee',
 <section><h2>Why other sites say it has started</h2><p>Several pages written before or around 15 October still say the fee is in force. They were not updated after NPCI’s steering committee put it off on 13 October.</p></section><p>{L("/#money","See the full UPI and tax breakdown on IndiaWatch")}</p>''',
  faq=[('Will I have to pay to use UPI?','No. Under the announced plan customers pay nothing, and transfers between people stay free.')]),
 ]
+ABOUT=dict(slug='about',crumb='About IndiaWatch',type='AboutPage',
+ title='About IndiaWatch.net: What We Track and How We Source It',
+ desc='IndiaWatch.net is an independent website tracking corruption cases, RTI activists killed and public accountability in India. How entries are chosen, sourced and worded.',
+ h1='About IndiaWatch',
+ lead='IndiaWatch (indiawatch.net) is an independent website that tracks corruption and public accountability in India. It carries no ads and has no paywall.',
+ body='''<section><h2>What we track</h2><ul><li><a href="/corruption-cases/">New corruption cases</a> brought by agencies such as the CBI and the ED, and audit findings.</li><li><a href="/politicians-corruption-cases/">Where cases against politicians stand</a>, across parties.</li><li><a href="/rti-activists-killed/">RTI activists who were killed</a>, and what they had asked about.</li><li>Elections, dissent, tax and state budgets, on the <a href="/">homepage</a>.</li></ul></section>
+<section><h2>How entries are written</h2><ul><li>Entries link to the reports they rely on, so you can check them.</li><li>An allegation is called an allegation. An arrest or a charge is not a conviction.</li><li>Where the accused or the government has replied and the reply was reported, we aim to include it.</li><li>Lists may be incomplete. Each topic page shows the date it was last updated.</li></ul></section>
+<section><h2>Other sites with similar names</h2><p>IndiaWatch.net is not connected with other websites or companies that use the name India Watch.</p></section>''',faq=[])
+P.append(ABOUT)
 CSS='''*{box-sizing:border-box}body{margin:0;background:#faf8f4;color:#1c1917;font:17px/1.65 Georgia,'Source Serif 4',serif}a{color:#8a3a31;text-underline-offset:2px}
 header{background:#1c1917;padding:4px 16px}header a{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font-weight:700;font-size:20px}
 main{max-width:720px;margin:0 auto;padding:16px 18px 40px;overflow-wrap:anywhere}h1{font-size:clamp(26px,6vw,36px);line-height:1.2;margin:8px 0 10px;text-wrap:balance}h2{font-size:21px;line-height:1.3;margin:0 0 4px}
@@ -96,9 +105,9 @@ strip=lambda h:text(BeautifulSoup(h,'html.parser'))
 esc=lambda t:html.escape(t,quote=True)
 for p in P:
     url=f"{BASE}/{p['slug']}/"
-    ld=[{"@context":"https://schema.org","@type":"Article","headline":p['h1'],"description":p['desc'],"datePublished":p.get('pub','2026-12-31'),"dateModified":DATE,"inLanguage":"en-IN","image":f"{BASE}/og-image.png","mainEntityOfPage":url,"author":{"@type":"Organization","name":"IndiaWatch","url":BASE+"/"},"publisher":{"@type":"Organization","name":"IndiaWatch","url":BASE+"/"}},
+    ld=[{"@context":"https://schema.org","@type":p.get("type","Article"),"headline":p['h1'],"description":p['desc'],"datePublished":p.get('pub','2026-12-31'),"dateModified":DATE,"inLanguage":"en-IN","image":f"{BASE}/og-image.png","mainEntityOfPage":url,"author":{"@type":"Organization","name":"IndiaWatch","url":BASE+"/"},"publisher":{"@type":"Organization","name":"IndiaWatch","url":BASE+"/","logo":{"@type":"ImageObject","url":BASE+"/logo.png"}}},
         {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"IndiaWatch","item":BASE+"/"},{"@type":"ListItem","position":2,"name":p['crumb'],"item":url}]}]
-    faq='<section><h2>Common questions</h2>'+''.join(f'<h3>{q}</h3><p>{a}</p>' for q,a in p['faq'])+'</section>'
+    faq='<section><h2>Common questions</h2>'+''.join(f'<h3>{q}</h3><p>{a}</p>' for q,a in p['faq'])+'</section>' if p['faq'] else ''
     more=''.join(f'<a href="/{o["slug"]}/">{o["crumb"]}</a>' for o in P if o is not p)
     out=f'''<!DOCTYPE html>
 <html lang="en-IN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -106,6 +115,9 @@ for p in P:
 <meta name="description" content="{esc(p['desc'])}">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <link rel="canonical" href="{url}">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="article"><meta property="og:site_name" content="IndiaWatch"><meta property="og:title" content="{esc(p['title'])}"><meta property="og:description" content="{esc(p['desc'])}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/og-image.png"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 <style>{CSS}</style>
