@@ -1121,6 +1121,7 @@ body{font-size:14.5px;line-height:1.7}
   .ticker-wrap > div[style]{overflow-x:auto!important;height:auto!important;scrollbar-width:none}
 }
 </style>
+<style>@media(max-width:640px){.nav-outer .nav .tbtn{min-width:0!important;flex:1 1 auto;padding-left:1px!important;padding-right:1px!important}}</style>
 </head>
 <body>
 <div id="main-content" role="main" tabindex="-1">
@@ -1181,10 +1182,12 @@ body{font-size:14.5px;line-height:1.7}
   <div class="nav" id="main-nav" role="tablist" aria-label="IndiaWatch sections">
   <button class="tbtn on" role="tab" id="tab-adani" data-tab="adani" aria-selected="true" aria-controls="pane-adani" aria-label="Adani contracts" onclick="sw('adani',this)"><span class="tb-ico" aria-hidden="true">📈</span><span class="tb-txt">Adani<span class="tb-x"> Contracts</span></span></button>
   <button class="tbtn" role="tab" id="tab-corruption" data-tab="corruption" aria-selected="false" aria-controls="pane-corruption" aria-label="Corruption Watch" onclick="sw('corruption',this)"><span class="tb-ico" aria-hidden="true">🏗<i class="tb-live" aria-hidden="true"></i></span><span class="tb-txt">Corruption<span class="tb-x"> Watch</span></span></button>
+  <button class="tbtn" role="tab" id="tab-exams" data-tab="exams" aria-selected="false" aria-controls="pane-exams" aria-label="Exam Leaks" onclick="sw('exams',this)"><span class="tb-ico" aria-hidden="true">📝</span><span class="tb-txt">Exam<span class="tb-x"> Leaks</span></span></button>
+  <button class="tbtn" role="tab" id="tab-parties" data-tab="parties" aria-selected="false" aria-controls="pane-parties" aria-label="Party Money" onclick="sw('parties',this)"><span class="tb-ico" aria-hidden="true">💰</span><span class="tb-txt"><span class="tb-x">Party </span>Money</span></button>
   <button class="tbtn" role="tab" id="tab-ec" data-tab="ec" aria-selected="false" aria-controls="pane-ec" aria-label="Election Watch" onclick="sw('ec',this)"><span class="tb-ico" aria-hidden="true">🗳</span><span class="tb-txt">Election<span class="tb-x"> Watch</span></span></button>
   <button class="tbtn" role="tab" id="tab-rights" data-tab="rights" aria-selected="false" aria-controls="pane-rights" aria-label="Rights &amp; Dissent" onclick="sw('rights',this)"><span class="tb-ico" aria-hidden="true">✊</span><span class="tb-txt">Rights<span class="tb-x"> &amp; Dissent</span></span></button>
   <button class="tbtn" role="tab" id="tab-tax" data-tab="tax" aria-selected="false" aria-controls="pane-tax" aria-label="Tax Terrorism" onclick="sw('tax',this)"><span class="tb-ico" aria-hidden="true">🧾</span><span class="tb-txt">Tax<span class="tb-x"> Terrorism</span></span></button>
-  <button class="tbtn" role="tab" id="tab-freebies" data-tab="freebies" aria-selected="false" aria-controls="pane-freebies" aria-label="State Budgets" onclick="sw('freebies',this)"><span class="tb-ico" aria-hidden="true">🎁</span><span class="tb-txt"><span class="tb-x">State </span>Budgets</span></button>
+  <button class="tbtn" role="tab" id="tab-freebies" data-tab="freebies" aria-selected="false" aria-controls="pane-freebies" aria-label="State Debt" onclick="sw('freebies',this)"><span class="tb-ico" aria-hidden="true">🎈</span><span class="tb-txt"><span class="tb-x">State </span>Debt</span></button>
   <button class="tbtn" role="tab" id="tab-more" data-tab="more" aria-selected="false" aria-controls="pane-more" aria-label="Bench, Media &amp; More" onclick="sw('more',this)"><span class="tb-ico" aria-hidden="true">🏛</span><span class="tb-txt"><span class="tb-x">Bench, Media &amp; </span>More</span></button>
   </div><!-- end .nav -->
 </div><!-- end .nav-outer -->
@@ -1400,6 +1403,9 @@ body{font-size:14.5px;line-height:1.7}
      Parliament replies and PIB/CBDT releases; see source boxes.
      ═══════════════════════════════════════════════════════════ -->
 <div class="pane" id="pane-tax">
+<!--TAX:START--><style>.iwv{padding:14px 20px}.iwv:not([data-on]){min-height:760px}main .iwv{padding:0 0 8px}.viz-h{padding:18px 20px 0}.viz-h h2{font:700 26px/1.25 Lora,Georgia,serif;margin:0 0 6px}.viz-h p{font:17px/1.5 'Source Sans 3',sans-serif;color:var(--muted,#5c5348);margin:0;max-width:70ch}details.viz-more{margin:8px 20px 24px;border-top:1px solid var(--border,#ddd5c9)}details.viz-more>summary{cursor:pointer;font:700 17px/1.4 'Source Sans 3',sans-serif;color:var(--accent,#8a3a31);padding:14px 0;min-height:44px}#pane-tax details.viz-more{margin:8px 0 24px}#pane-tax details.viz-more>summary{padding:14px 20px}.viz-more .ad-txt{padding:0!important}.viz-tb{overflow-x:auto}</style><div class="viz-h"><h2>Income tax: who is carrying the bill?</h2><p>Picture 100 people who file a tax return. Watch how many owe tax, and how big a bill each one carries.</p></div>
+<div class="iwv" data-viz="tax" data-v="3c9adc42"><noscript>The animation needs JavaScript. The figures are in the tables below.</noscript></div><!--TAX:END-->
+<details class="viz-more"><summary>Explanation, year-by-year table and sources</summary>
 <p style="font-family:'Source Sans 3',sans-serif;font-size:13px;color:var(--muted);padding:8px 20px 0;margin:0">Last checked 3 October 2026. Some details may have changed since.</p>
 
 
@@ -1515,8 +1521,6 @@ body{font-size:14.5px;line-height:1.7}
   </ul>
 </div>
 
-<div class="slabel" style="margin-top:8px;">📉 More Tax, Fewer People Paying It</div>
-<div class="tt-chart"><canvas id="tt-chart" aria-label="Chart: net income tax collection rising from 4.93 lakh crore to 12.35 lakh crore between FY20 and FY25 while filers who owe tax fell from 3.6 crore to 2.8 crore" role="img"></canvas></div>
 <div style="padding:6px 20px 0;">
   <div class="sbox" style="margin-bottom:16px;"><b>Sources:</b> CBDT, Income Tax Department Time Series Data FY 2000-01 to 2024-25 (tables 1.1, 1.4, 1.5, 1.8) · Lok Sabha & Rajya Sabha written replies by MoS Finance Pankaj Chaudhary (Jul 2023, Dec 2023, Dec 2024, Feb 2025) · Business Standard, Deccan Herald, SAG Infotech coverage of those replies · CBDT/Pr. CCA provisional FY 2025-26 collections via Juris Hour & Business Standard (May 2026).</div>
 </div>
@@ -1558,6 +1562,7 @@ body{font-size:14.5px;line-height:1.7}
   <div class="sbox" style="margin-bottom:18px;"><b>Sources:</b> PRS Legislative Research, Union Budget 2026-27 Analysis · PIB, Summary of Union Budget 2026-27 · Business Standard (15 Aug 2018, "Tax terrorism is thriving") · Quartz (Apr 2015, Jaitley on tax terrorism) · Journals of India (Nov 2020, PM's "tax terrorism to tax transparency") · Deccan Herald (Vodafone & retrospective tax) · CBDT time series (state-wise collections, table 1.2).</div>
 </div>
 
+</details>
 </div><!-- end #pane-tax -->
 
 <div class="pane" id="pane-rights">
@@ -1874,7 +1879,7 @@ body{font-size:14.5px;line-height:1.7}
 .ad-txt .ad-land{list-style:none;padding:0;font:16px/1.4 'Source Sans 3',system-ui,sans-serif}.ad-land li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin:0 0 12px}.ad-land i{grid-column:1/-1;height:10px;background:var(--accent,#95483f);border-radius:0 4px 4px 0}</style>
 <div style="padding:18px 20px 0"><h2 style="font:700 26px/1.25 Lora,Georgia,serif;margin:0 0 6px">Adani: the contracts, the states and the wealth, 2014 to 2026</h2><p style="font:16px/1.5 'Source Sans 3',sans-serif;color:var(--muted);margin:0">Updated 31 December 2026. Press play, or drag to a year.</p></div>
 <div id="adani-viz" data-v="e24954ce"><noscript>The animated map needs JavaScript. Every figure is in the tables on the <a href="/adani-contracts/">full page</a>.</noscript></div>
-<div class="ad-txt">
+<details class="viz-more"><summary>What this counts, his wealth, the land claim and sources</summary><div class="ad-txt">
 <h2>What this counts, and what it leaves out</h2>
 <ul><li><b>Counted:</b> 30 projects a government body awarded to an Adani company since 2014, where a rupee value was published. They add up to <b>₹3.27 lakh crore</b>.</li>
 <li><b>The value is the size of the project</b>, such as its cost, contract value or winning bid. It is not cash paid to Adani. In most cases Adani invests the money and earns it back from users or the state over decades.</li>
@@ -1894,447 +1899,116 @@ body{font-size:14.5px;line-height:1.7}
 <p class="ad-src">Sources: <a href="https://m.thewire.in/article/politics/why-are-you-saving-adani-rahul-gandhi-says-in-lok-sabha-accusing-bjp-of-handing-over-tribal-land" target="_blank" rel="noopener">The Wire</a> · <a href="https://www.oneindia.com/india/adani-and-tribal-land-row-rahul-gandhis-claims-challenged-by-bjp-mp-nishikant-dubey-what-do-the-r-8303537.html" target="_blank" rel="noopener">Oneindia</a> · <a href="https://www.aninews.in/news/business/adani-group-rejects-congress-allegation-of-being-gifted-15-lakh-acres-of-adivasi-land-issues-project-wise-clarification20261230211817/" target="_blank" rel="noopener">ANI on Adani’s reply</a> · <a href="https://tfipost.com/2026/12/adani-group-delivers-point-by-point-rebuttal-to-rahul-gandhis-1-5-lakh-acre-allegation-exposes-congresss-misrepresentation-of-facts/" target="_blank" rel="noopener">TFI Post, breakdown</a></p>
 <h2>The 2019 airport auction</h2>
 <p>Adani won all six airports offered in 2019 (Ahmedabad, Lucknow, Jaipur, Mangaluru, Guwahati and Thiruvananthapuram) without having run one before. The Indian Express reported that the finance ministry’s economic affairs department wanted a limit of two airports per bidder and that NITI Aayog raised concerns about inexperienced bidders. Neither view prevailed. The government and Adani say the bidding was open and that Adani offered the most per passenger.</p>
-</div>
+</div></details>
 <p class="ad-txt" style="font-weight:700"><a href="/adani-contracts/">See every award in a table, with sources →</a></p><!--ADANI:END-->
 </div>
 
-<div class="pane" id="pane-freebies">
-<p style="font-family:'Source Sans 3',sans-serif;font-size:13px;color:var(--muted);padding:8px 20px 0;margin:0">Last checked 3 October 2026. Some details may have changed since.</p>
-
-
-<div class="slabel">🎁 State Freebie & Welfare Tracker · All 29 States · Budget 2025 to 26</div>
-
-<div style="padding:12px 20px 4px;">
-<div class="sbox blue" style="margin:0 0 12px;"><b>What this tracks:</b> Welfare schemes and freebies as % of total state budget, cost, beneficiaries, fiscal impact and trend across governments. Sources: CAG, Finance Commission, state budget documents, RBI State Finances report.</div>
-</div>
-
-<!-- ── SUMMARY STAT CARDS ── -->
-<div class="stat-grid-4" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 20px 16px;">
-  <div class="tcard" style="text-align:center;padding:14px 10px;">
-    <div style="font-family:'Lora',serif;font-size:26px;font-weight:900;color:var(--accent)">₹4.2L Cr</div>
-    <div style="font-family:'Source Sans 3',sans-serif;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-top:4px">Combined Annual Freebie Spend</div>
-  </div>
-  <div class="tcard" style="text-align:center;padding:14px 10px;">
-    <div style="font-family:'Lora',serif;font-size:26px;font-weight:900;color:#a1503f">1.9%</div>
-    <div style="font-family:'Source Sans 3',sans-serif;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-top:4px">% of GDP (2025 to 26)</div>
-  </div>
-  <div class="tcard" style="text-align:center;padding:14px 10px;">
-    <div style="font-family:'Lora',serif;font-size:26px;font-weight:900;color:#a1503f">7</div>
-    <div style="font-family:'Source Sans 3',sans-serif;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-top:4px">States RBI Flagged Unsustainable</div>
-  </div>
-  <div class="tcard" style="text-align:center;padding:14px 10px;">
-    <div style="font-family:'Lora',serif;font-size:26px;font-weight:900;color:#e67e22">SC PIL</div>
-    <div style="font-family:'Source Sans 3',sans-serif;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-top:4px">Ashwini Upadhyay vs UoI, Pending</div>
-  </div>
-</div>
-
-<!-- ── SEARCH + FILTER ── -->
-<div style="padding:0 20px 10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-  <input id="fb-search" type="text" placeholder="Search state, CM or scheme..." oninput="filterFB()" style="font-family:'Source Sans 3',sans-serif;font-size:16px;padding:7px 12px;border:1px solid var(--border);border-radius:4px;width:230px;max-width:100%;background:var(--paper);color:var(--ink);">
-  <select id="fb-filter" onchange="filterFB()" style="font-family:'Source Sans 3',sans-serif;font-size:12px;padding:7px 10px;border:1px solid var(--border);border-radius:4px;background:var(--paper);color:var(--ink);">
-    <option value="all">All States</option>
-    <option value="high">High Burden (&gt;15% budget)</option>
-    <option value="breach">FRBM Breach</option>
-    <option value="congress">Congress Govts</option>
-    <option value="bjp">BJP Govts</option>
-    <option value="aap">AAP Govts</option>
-    <option value="regional">Regional Party Govts</option>
-  </select>
-  <span id="fb-count" style="font-family:'Source Sans 3',sans-serif;font-size:11px;color:var(--muted);"></span>
-</div>
-
-<!-- ── MAIN TABLE ── -->
-<div style="overflow-x:auto;padding:0 20px 16px;">
-<table class="ctable" id="fb-table" style="margin-top:4px;">
-<thead>
-<tr>
-  <th style="min-width:120px">State</th>
-  <th style="min-width:120px">CM / Party</th>
-  <th style="min-width:220px">Key Schemes</th>
-  <th style="text-align:right;min-width:100px">Annual Cost</th>
-  <th style="text-align:right;min-width:90px">State Budget</th>
-  <th style="text-align:right;min-width:70px">% Budget</th>
-  <th style="min-width:150px">Fiscal Impact</th>
-  <th style="min-width:80px">Status</th>
-</tr>
-</thead>
-<tbody id="fb-tbody">
-
-<tr data-cost="52000" data-pct="22" data-breach="1" data-party="congress">
-  <td><b>Karnataka</b></td>
-  <td>D.K. Shivakumar<br><small style="color:var(--muted)">Congress · since 3 Jun 2026</small><br><small style="color:var(--muted)">Siddaramaiah stepped down May 2026</small></td>
-  <td style="font-size:12px">Gruha Jyoti 200 units free · Gruha Lakshmi ₹2000/woman/month · Anna Bhagya 10kg rice · Shakti free bus · Yuva Nidhi ₹3000 unemployed</td>
-  <td style="text-align:right;font-weight:700;color:var(--accent)">₹52,000 Cr</td>
-  <td style="text-align:right;color:var(--muted)">₹2,36,000 Cr</td>
-  <td style="text-align:right;font-weight:700;color:#a1503f">22%</td>
-  
-  <td style="font-size:11px;color:#a1503f">₹63K Cr deficit · CAG flagged · FRBM breach</td>
-  <td><span class="st st-inquiry">CAG Alert</span></td>
-</tr>
-
-<tr data-cost="46000" data-pct="19" data-breach="1" data-party="bjp">
-  <td><b>Maharashtra</b></td>
-  <td>Devendra Fadnavis<br><small style="color:var(--muted)">BJP-Mahayuti</small></td>
-  <td style="font-size:12px">Ladki Bahin ₹1500/month · Namo Shetkari farm relief · Crop loan waiver ₹1L · Free pilgrimage seniors</td>
-  <td style="text-align:right;font-weight:700;color:var(--accent)">₹46,000 Cr</td>
-  <td style="text-align:right;color:var(--muted)">₹2,40,000 Cr</td>
-  <td style="text-align:right;font-weight:700;color:#a1503f">19%</td>
-  
-  <td style="font-size:11px;color:#a1503f">Debt ₹7.8L Cr · Credit rating watch · Pre-election surge</td>
-  <td><span class="st st-ongoing">Active</span></td>
-</tr>
-
-<tr data-cost="32000" data-pct="17" data-breach="1" data-party="regional">
-  <td><b>Tamil Nadu</b></td>
-  <td>C. Joseph Vijay<br><small style="color:var(--muted)">TVK · since 10 May 2026</small><br><small style="color:var(--muted)">DMK lost 2026 election; schemes below are DMK-era</small></td>
-  <td style="font-size:12px">Kalaignar Magalir Urimai ₹1000/month · Free electricity 100 units · Free bus women · Breakfast Scheme schools · Ungal Thoguthiyil CM</td>
-  <td style="text-align:right;font-weight:700;color:var(--accent)">₹32,000 Cr</td>
-  <td style="text-align:right;color:var(--muted)">₹1,88,000 Cr</td>
-  <td style="text-align:right;font-weight:700;color:#a1503f">17%</td>
-  
-  <td style="font-size:11px;color:#a1503f">FRBM breach · Debt ₹7.1L Cr · 3.2% GSDP deficit</td>
-  <td><span class="st st-inquiry">FRBM Breach</span></td>
-</tr>
-
-<tr data-cost="24000" data-pct="14" data-party="bjp">
-  <td><b>Andhra Pradesh</b></td>
-  <td>N. Chandrababu Naidu<br><small style="color:var(--muted)">TDP-BJP</small></td>
-  <td style="font-size:12px">Super Six: Free LPG cylinder · Free bus women · Deepam ₹1500/month · Annadata Sukhibhava farmers · Anna Canteen meals</td>
-  <td style="text-align:right;font-weight:700;color:var(--accent)">₹24,000 Cr</td>
-  <td style="text-align:right;color:var(--muted)">₹1,72,000 Cr</td>
-  <td style="text-align:right;font-weight:700;color:#935116">14%</td>
-  
-  <td style="font-size:11px;color:#935116">Partial rollback post-audit · Naidu reversing YSRCP excess</td>
-  <td><span class="st st-inquiry">Under Review</span></td>
-</tr>
-
-<tr data-cost="19800" data-pct="15" data-breach="1" data-party="congress">
-  <td><b>Telangana</b></td>
-  <td>Revanth Reddy<br><small style="color:var(--muted)">Congress</small></td>
-  <td style="font-size:12px">Rythu Bharosa ₹12K/farmer · Free agriculture power · Mahalakshmi free bus women · Indiramma housing · Fee reimbursement</td>
-  <td style="text-align:right;font-weight:700;color:var(--accent)">₹19,800 Cr</td>
-  <td style="text-align:right;color:var(--muted)">₹1,32,000 Cr</td>
-  <td style="text-align:right;font-weight:700;color:#a1503f">15%</td>
-  
-  <td style="font-size:11px;color:#a1503f">Revenue deficit ₹12K Cr · Promises exceed revenue</td>
-  <td><span class="st st-ongoing">Active</span></td>
-</tr>
-
-<tr data-cost="18500" data-pct="24" data-breach="1" data-party="aap">
-  <td><b>Punjab</b></td>
-  <td>Bhagwant Mann<br><small style="color:var(--muted)">AAP</small></td>
-  <td style="font-size:12px">Free electricity 300 units/month · ₹1000/month women · Aam Aadmi Clinics free medicines · Free school uniforms · Free bus women</td>
-  <td style="text-align:right;font-weight:700;color:var(--accent)">₹18,500 Cr</td>
-  <td style="text-align:right;color:var(--muted)">₹77,000 Cr</td>
-  <td style="text-align:right;font-weight:700;color:#a1503f">24%</td>
-  
-  <td style="font-size:11px;color:#a1503f">Debt ₹3.27L Cr (47% GSDP) · Highest debt ratio in India</td>
-  <td><span class="st st-inquiry">RBI Flagged</span></td>
-</tr>
-
-<tr data-cost="16000" data-pct="13" data-party="bjp">
-  <td><b>Rajasthan</b></td>
-  <td>Bhajan Lal Sharma<br><small style="color:var(--muted)">BJP</small></td>
-  <td style="font-size:12px">Free electricity 100 units · Mukhyamantri Ayushman Arogya insurance · Palanhar yojana · Indira Gandhi Smartphone (Congress era retained)</td>
-  <td style="text-align:right;font-weight:700;color:var(--accent)">₹16,000 Cr</td>
-  <td style="text-align:right;color:var(--muted)">₹1,23,000 Cr</td>
-  <td style="text-align:right;font-weight:700;color:#935116">13%</td>
-  
-  <td style="font-size:11px;color:#a1503f">Debt ₹5.6L Cr · RBI OD 42 days FY25</td>
-  <td><span class="st st-ongoing">Active</span></td>
-</tr>
-
-<tr data-cost="14500" data-pct="11" data-party="bjp">
-  <td><b>Madhya Pradesh</b></td>
-  <td>Mohan Yadav<br><small style="color:var(--muted)">BJP</small></td>
-  <td style="font-size:12px">Ladli Behna ₹1500/month · Free rice PDS 35kg · PM Awas rural housing supplement · Mukhyamantri Teerth Darshan pilgrimage</td>
-  <td style="text-align:right;font-weight:700;color:var(--accent)">₹14,500 Cr</td>
-  <td style="text-align:right;color:var(--muted)">₹1,32,000 Cr</td>
-  <td style="text-align:right;font-weight:700;color:#935116">11%</td>
-  
-  <td style="font-size:11px;color:#935116">Manageable, central transfers offset</td>
-  <td><span class="st st-ongoing">Active</span></td>
-</tr>
-
-<tr data-cost="12000" data-pct="5" data-party="bjp">
-  <td><b>Uttar Pradesh</b></td>
-  <td>Yogi Adityanath<br><small style="color:var(--muted)">BJP</small></td>
-  <td style="font-size:12px">Free ration 5kg (80Cr nationally) · Mukhyamantri Kanya Sumangala · Free electricity BPL 100 units · Kisan Karj Mafi partial</td>
-  <td style="text-align:right;font-weight:700;color:var(--accent)">₹12,000 Cr</td>
-  <td style="text-align:right;color:var(--muted)">₹2,40,000 Cr</td>
-  <td style="text-align:right;font-weight:700;color:#1e8449">5%</td>
-  
-  <td style="font-size:11px;color:#935116">Largest state budget, low % despite high absolute</td>
-  <td><span class="st st-ongoing">Active</span></td>
-</tr>
-
-<tr data-cost="11200" data-pct="14" data-party="bjp">
-  <td><b>Delhi</b></td>
-  <td>Rekha Gupta<br><small style="color:var(--muted)">BJP</small></td>
-  <td style="font-size:12px">200 units free electricity · Free water 20KL/month · Free DTC bus women · Mohalla Clinics · Free medicines (AAP schemes retained)</td>
-  <td style="text-align:right;font-weight:700;color:var(--accent)">₹11,200 Cr</td>
-  <td style="text-align:right;color:var(--muted)">₹80,000 Cr</td>
-  <td style="text-align:right;font-weight:700;color:#935116">14%</td>
-  
-  <td style="font-size:11px;color:#1e8449">Surplus state · High tax base · Manageable</td>
-  <td><span class="st st-ongoing">Active</span></td>
-</tr>
-
-<tr data-cost="9600" data-pct="16" data-party="regional">
-  <td><b>Jharkhand</b></td>
-  <td>Hemant Soren<br><small style="color:var(--muted)">JMM</small></td>
-  <td style="font-size:12px">Maiya Samman ₹2500/month women · Free rice 5kg · Abua Awas housing · Free electricity 100 units BPL</td>
-  <td style="text-align:right;font-weight:700;color:var(--accent)">₹9,600 Cr</td>
-  <td style="text-align:right;color:var(--muted)">₹60,000 Cr</td>
-  <td style="text-align:right;font-weight:700;color:#a1503f">16%</td>
-  
-  <td style="font-size:11px;color:#935116">CAG: implementation gaps · Ghost beneficiaries found</td>
-  <td><span class="st st-inquiry">CAG Flagged</span></td>
-</tr>
-
-<tr data-cost="9200" data-pct="12" data-breach="1" data-party="bjp">
-  <td><b>West Bengal</b></td>
-  <td>Suvendu Adhikari<br><small style="color:var(--muted)">BJP · since 9 May 2026</small><br><small style="color:var(--muted)">TMC lost 2026 election; schemes below are TMC-era</small></td>
-  <td style="font-size:12px">Lakshmir Bhandar ₹1000/month · Kanyashree · Rupashree marriage grant ₹25K · Free ration · Swasthya Sathi health insurance</td>
-  <td style="text-align:right;font-weight:700;color:var(--accent)">₹9,200 Cr</td>
-  <td style="text-align:right;color:var(--muted)">₹77,000 Cr</td>
-  <td style="text-align:right;font-weight:700;color:#935116">12%</td>
-  
-  <td style="font-size:11px;color:#a1503f">Debt ₹6.3L Cr · RBI flagged · Salary delays</td>
-  <td><span class="st st-inquiry">RBI Flagged</span></td>
-</tr>
-
-<tr data-cost="8800" data-pct="10" data-party="bjp">
-  <td><b>Bihar</b></td>
-  <td>Samrat Choudhary<br><small style="color:var(--muted)">BJP-JDU NDA · since 15 Apr 2026</small><br><small style="color:var(--muted)">Nitish Kumar moved to Rajya Sabha</small></td>
-  <td style="font-size:12px">Mukhyamantri Kanya Utthan ₹50K girls · Free cycles girls · Har Ghar Bijli 50 units BPL · Jeevika SHG support</td>
-  <td style="text-align:right;font-weight:700;color:var(--accent)">₹8,800 Cr</td>
-  <td style="text-align:right;color:var(--muted)">₹88,000 Cr</td>
-  <td style="text-align:right;font-weight:700;color:#935116">10%</td>
-  
-  <td style="font-size:11px;color:#935116">Special category state · Central grants support</td>
-  <td><span class="st st-ongoing">Active</span></td>
-</tr>
-
-<tr data-cost="7400" data-pct="11" data-party="bjp">
-  <td><b>Odisha</b></td>
-  <td>Mohan Majhi<br><small style="color:var(--muted)">BJP</small></td>
-  <td style="font-size:12px">Subhadra Yojana ₹10K/year women · KALIA farmer ₹10K/year · Free ration · Mission Shakti SHG support</td>
-  <td style="text-align:right;font-weight:700;color:var(--accent)">₹7,400 Cr</td>
-  <td style="text-align:right;color:var(--muted)">₹67,000 Cr</td>
-  <td style="text-align:right;font-weight:700;color:#935116">11%</td>
-  
-  <td style="font-size:11px;color:#1e8449">Mineral revenues offset · Manageable position</td>
-  <td><span class="st st-ongoing">Active</span></td>
-</tr>
-
-<tr data-cost="6800" data-pct="7" data-party="bjp">
-  <td><b>Gujarat</b></td>
-  <td>Bhupendra Patel<br><small style="color:var(--muted)">BJP</small></td>
-  <td style="font-size:12px">Free electricity farmers · Mukhyamantri Mahila Utkarsh ₹1L SHG loans · Free LPG BPL · Kisan Suryoday solar power</td>
-  <td style="text-align:right;font-weight:700;color:var(--accent)">₹6,800 Cr</td>
-  <td style="text-align:right;color:var(--muted)">₹97,000 Cr</td>
-  <td style="text-align:right;font-weight:700;color:#1e8449">7%</td>
-  
-  <td style="font-size:11px;color:#1e8449">Industrial revenue base · Low % · Fiscally stable</td>
-  <td><span class="st st-ongoing">Active</span></td>
-</tr>
-
-<tr data-cost="5600" data-pct="11" data-party="bjp">
-  <td><b>Chhattisgarh</b></td>
-  <td>Vishnu Deo Sai<br><small style="color:var(--muted)">BJP</small></td>
-  <td style="font-size:12px">Mahtari Vandan ₹1000/month women · Free rice 35kg · PM Awas Plus supplement · Free electricity 100 units</td>
-  <td style="text-align:right;font-weight:700;color:var(--accent)">₹5,600 Cr</td>
-  <td style="text-align:right;color:var(--muted)">₹51,000 Cr</td>
-  <td style="text-align:right;font-weight:700;color:#935116">11%</td>
-  
-  <td style="font-size:11px;color:#935116">Coal royalties offset freebie cost · Moderate position</td>
-  <td><span class="st st-ongoing">Active</span></td>
-</tr>
-
-<tr data-cost="5200" data-pct="11" data-breach="1" data-party="congress">
-  <td><b>Kerala</b></td>
-  <td>V.D. Satheesan<br><small style="color:var(--muted)">Congress-UDF · since 18 May 2026</small><br><small style="color:var(--muted)">LDF lost 2026 election; schemes below are LDF-era</small></td>
-  <td style="font-size:12px">Free ration PDS · Aashraya housing · Fee waiver professional colleges · Free medicines public hospitals · Karunya health</td>
-  <td style="text-align:right;font-weight:700;color:var(--accent)">₹5,200 Cr</td>
-  <td style="text-align:right;color:var(--muted)">₹47,000 Cr</td>
-  <td style="text-align:right;font-weight:700;color:#935116">11%</td>
-  
-  <td style="font-size:11px;color:#a1503f">Debt ₹3.8L Cr · 38% GSDP · CAG revenue warning</td>
-  <td><span class="st st-inquiry">CAG Alert</span></td>
-</tr>
-
-<tr data-cost="4900" data-pct="10" data-party="bjp">
-  <td><b>Haryana</b></td>
-  <td>Nayab Singh Saini<br><small style="color:var(--muted)">BJP</small></td>
-  <td style="font-size:12px">Lado Protsahan ₹2.1L girls at birth · Free bus travel women · Mukhyamantri Parivar Samridhi ₹6K/year · PM Kisan top-up</td>
-  <td style="text-align:right;font-weight:700;color:var(--accent)">₹4,900 Cr</td>
-  <td style="text-align:right;color:var(--muted)">₹49,000 Cr</td>
-  <td style="text-align:right;font-weight:700;color:#935116">10%</td>
-  
-  <td style="font-size:11px;color:#935116">Industrial base manageable · Pre-election boost 2024</td>
-  <td><span class="st st-ongoing">Active</span></td>
-</tr>
-
-<tr data-cost="4200" data-pct="13" data-party="bjp">
-  <td><b>Assam</b></td>
-  <td>Himanta Biswa Sarma<br><small style="color:var(--muted)">BJP</small></td>
-  <td style="font-size:12px">Orunodoi ₹1250/month women · Free rice 5kg · Mukhyamantri Mahila Udyamita · Arunodoi 2.0 expansion</td>
-  <td style="text-align:right;font-weight:700;color:var(--accent)">₹4,200 Cr</td>
-  <td style="text-align:right;color:var(--muted)">₹32,000 Cr</td>
-  <td style="text-align:right;font-weight:700;color:#935116">13%</td>
-  
-  <td style="font-size:11px;color:#935116">NE special grants offset · Manageable</td>
-  <td><span class="st st-ongoing">Active</span></td>
-</tr>
-
-<tr data-cost="3600" data-pct="18" data-breach="1" data-party="congress">
-  <td><b>Himachal Pradesh</b></td>
-  <td>Sukhwinder Singh Sukhu<br><small style="color:var(--muted)">Congress</small></td>
-  <td style="font-size:12px">Indira Gandhi Pyari Behna ₹1500/month · Free electricity 125 units · Free bus women · OPS pension restored</td>
-  <td style="text-align:right;font-weight:700;color:var(--accent)">₹3,600 Cr</td>
-  <td style="text-align:right;color:var(--muted)">₹20,000 Cr</td>
-  <td style="text-align:right;font-weight:700;color:#a1503f">18%</td>
-  
-  <td style="font-size:11px;color:#a1503f">Debt crisis · Salary delays reported · CAG critical alert</td>
-  <td><span class="st st-inquiry">CAG Alert</span></td>
-</tr>
-
-<tr data-cost="3100" data-pct="10" data-party="bjp">
-  <td><b>Uttarakhand</b></td>
-  <td>Pushkar Singh Dhami<br><small style="color:var(--muted)">BJP</small></td>
-  <td style="font-size:12px">Mukhyamantri Mahila Sashaktikaran · Free electricity 100 units BPL · Mukhyamantri Swarojgar loans · Free ration</td>
-  <td style="text-align:right;font-weight:700;color:var(--accent)">₹3,100 Cr</td>
-  <td style="text-align:right;color:var(--muted)">₹31,000 Cr</td>
-  <td style="text-align:right;font-weight:700;color:#935116">10%</td>
-  
-  <td style="font-size:11px;color:#935116">Tourism revenues help · Moderate position</td>
-  <td><span class="st st-ongoing">Active</span></td>
-</tr>
-
-<tr data-cost="2800" data-pct="9" data-party="bjp">
-  <td><b>Goa</b></td>
-  <td>Pramod Sawant<br><small style="color:var(--muted)">BJP</small></td>
-  <td style="font-size:12px">Ladli Laxmi · Griha Aadhar ₹3600/month women · Free electricity 100 units BPL · Dayanand Social Security pension</td>
-  <td style="text-align:right;font-weight:700;color:var(--accent)">₹2,800 Cr</td>
-  <td style="text-align:right;color:var(--muted)">₹31,000 Cr</td>
-  <td style="text-align:right;font-weight:700;color:#1e8449">9%</td>
-  
-  <td style="font-size:11px;color:#1e8449">Tourism + mining revenue · Manageable</td>
-  <td><span class="st st-ongoing">Active</span></td>
-</tr>
-
-<tr data-cost="2400" data-pct="12" data-party="bjp">
-  <td><b>Manipur</b></td>
-  <td>Y. Khemchand Singh<br><small style="color:var(--muted)">BJP · since 4 Feb 2026</small><br><small style="color:var(--muted)">After a year of President's Rule</small></td>
-  <td style="font-size:12px">Free ration · CM-DATTS health scheme · Free textbooks · MGNREGS enhanced wages · Conflict relief packages</td>
-  <td style="text-align:right;font-weight:700;color:var(--accent)">₹2,400 Cr</td>
-  <td style="text-align:right;color:var(--muted)">₹20,000 Cr</td>
-  <td style="text-align:right;font-weight:700;color:#935116">12%</td>
-  
-  <td style="font-size:11px;color:#935116">Conflict-affected · Heavy central aid dependency</td>
-  <td><span class="st st-ongoing">Active</span></td>
-</tr>
-
-<tr data-cost="1900" data-pct="11" data-party="bjp">
-  <td><b>Tripura</b></td>
-  <td>Manik Saha<br><small style="color:var(--muted)">BJP</small></td>
-  <td style="font-size:12px">Mukhyamantri Matri Pushti Upahaar · Free electricity 75 units BPL · Banglar Bari housing · Free ration BPL</td>
-  <td style="text-align:right;font-weight:700;color:var(--accent)">₹1,900 Cr</td>
-  <td style="text-align:right;color:var(--muted)">₹17,000 Cr</td>
-  <td style="text-align:right;font-weight:700;color:#935116">11%</td>
-  
-  <td style="font-size:11px;color:#935116">NE special grants · Manageable</td>
-  <td><span class="st st-ongoing">Active</span></td>
-</tr>
-
-<tr data-cost="1700" data-pct="10" data-party="regional">
-  <td><b>Meghalaya</b></td>
-  <td>Conrad Sangma<br><small style="color:var(--muted)">NPP</small></td>
-  <td style="font-size:12px">CM Socio Economic Scheme · Free electricity BPL · Megha Health Insurance · Free textbooks students</td>
-  <td style="text-align:right;font-weight:700;color:var(--accent)">₹1,700 Cr</td>
-  <td style="text-align:right;color:var(--muted)">₹17,000 Cr</td>
-  <td style="text-align:right;font-weight:700;color:#935116">10%</td>
-  
-  <td style="font-size:11px;color:#1e8449">NE grants manageable · Small state</td>
-  <td><span class="st st-ongoing">Active</span></td>
-</tr>
-
-<tr data-cost="1500" data-pct="10" data-party="bjp">
-  <td><b>Nagaland</b></td>
-  <td>Neiphiu Rio<br><small style="color:var(--muted)">NDPP-BJP</small></td>
-  <td style="font-size:12px">Free ration BPL · CM Health Insurance · Startup Mission grants · Free textbooks · Skill development stipends</td>
-  <td style="text-align:right;font-weight:700;color:var(--accent)">₹1,500 Cr</td>
-  <td style="text-align:right;color:var(--muted)">₹15,000 Cr</td>
-  <td style="text-align:right;font-weight:700;color:#935116">10%</td>
-  
-  <td style="font-size:11px;color:#1e8449">NE special category · Stable</td>
-  <td><span class="st st-ongoing">Active</span></td>
-</tr>
-
-<tr data-cost="1200" data-pct="9" data-party="bjp">
-  <td><b>Arunachal Pradesh</b></td>
-  <td>Pema Khandu<br><small style="color:var(--muted)">BJP</small></td>
-  <td style="font-size:12px">CM Krishi Sa Yog farmers · Free electricity BPL · CM Arogya Arunachal health scheme · Free textbooks</td>
-  <td style="text-align:right;font-weight:700;color:var(--accent)">₹1,200 Cr</td>
-  <td style="text-align:right;color:var(--muted)">₹13,000 Cr</td>
-  <td style="text-align:right;font-weight:700;color:#1e8449">9%</td>
-  
-  <td style="font-size:11px;color:#1e8449">Hydro revenues stable · Low burden</td>
-  <td><span class="st st-ongoing">Active</span></td>
-</tr>
-
-<tr data-cost="900" data-pct="9" data-party="regional">
-  <td><b>Mizoram</b></td>
-  <td>Lalduhoma<br><small style="color:var(--muted)">ZPM</small></td>
-  <td style="font-size:12px">Free ration · SEDP social welfare grants · CM Development Project · Free medicines PHC</td>
-  <td style="text-align:right;font-weight:700;color:var(--accent)">₹900 Cr</td>
-  <td style="text-align:right;color:var(--muted)">₹10,000 Cr</td>
-  <td style="text-align:right;font-weight:700;color:#935116">9%</td>
-  
-  <td style="font-size:11px;color:#935116">Small state · NE grants · Manageable</td>
-  <td><span class="st st-ongoing">Active</span></td>
-</tr>
-
-<tr data-cost="800" data-pct="8" data-party="regional">
-  <td><b>Sikkim</b></td>
-  <td>Prem Singh Tamang<br><small style="color:var(--muted)">SKM</small></td>
-  <td style="font-size:12px">Social Security pension · Old Age Pension ₹3K/month · Free electricity 200 units · Free healthcare state hospitals</td>
-  <td style="text-align:right;font-weight:700;color:var(--accent)">₹800 Cr</td>
-  <td style="text-align:right;color:var(--muted)">₹10,000 Cr</td>
-  <td style="text-align:right;font-weight:700;color:#1e8449">8%</td>
-  
-  <td style="font-size:11px;color:#1e8449">Hydro revenues · Most comfortable NE state</td>
-  <td><span class="st st-ongoing">Active</span></td>
-</tr>
-
-</tbody>
-</table>
-</div>
-
-<!-- ── PARTY-WISE SUMMARY ── -->
-<div class="slabel">🏛 Party-wise Average Freebie % of State Budget</div>
-<div style="overflow-x:auto;padding:0 20px 16px;">
-<table class="ctable" style="margin-top:8px;">
+<div class="pane" id="pane-exams">
+<!--EXAMS:START--><style>.iwv{padding:14px 20px}.iwv:not([data-on]){min-height:760px}main .iwv{padding:0 0 8px}.viz-h{padding:18px 20px 0}.viz-h h2{font:700 26px/1.25 Lora,Georgia,serif;margin:0 0 6px}.viz-h p{font:17px/1.5 'Source Sans 3',sans-serif;color:var(--muted,#5c5348);margin:0;max-width:70ch}details.viz-more{margin:8px 20px 24px;border-top:1px solid var(--border,#ddd5c9)}details.viz-more>summary{cursor:pointer;font:700 17px/1.4 'Source Sans 3',sans-serif;color:var(--accent,#8a3a31);padding:14px 0;min-height:44px}#pane-tax details.viz-more{margin:8px 0 24px}#pane-tax details.viz-more>summary{padding:14px 20px}.viz-more .ad-txt{padding:0!important}.viz-tb{overflow-x:auto}</style><div class="viz-h"><h2>Exam leaks since 2021: how many candidates were hit</h2><p>18 exams cancelled since 2021 after leaks or rigging. Each bubble is 50,000 candidates.</p></div>
+<div class="iwv" data-viz="exams" data-v="3c9adc42"><noscript>The animation needs JavaScript. The figures are in the tables below.</noscript></div>
+<details class="viz-more"><summary>Explanation, full table and sources</summary><div class="ad-txt"><h2>What this counts</h2>
+<ul><li><b>Counted:</b> 18 exams held or due since 2021 that were cancelled or scrapped because of a leak or rigging, where a report gave a headcount. Together that is <b>1.54 crore candidates</b>. Someone who sat two of these exams is counted twice.</li>
+<li><b>Headcounts are not all alike.</b> Some reports count people who sat the exam, others count people who applied.</li>
+<li><b>The true number is higher.</b> Newslaundry found 89 suspected leaks in ten years to July 2024, touching about 6.5 crore candidates.</li>
+<li><b>Cancelled, but no headcount we could confirm:</b> Haryana police constable (2021), Rajasthan’s REET Level-2 (2021), three Uttarakhand exams held in 2021, and two Telangana engineering and accounts exams (2023).</li></ul>
+<h2>Well-known cases left out</h2>
+<ul><li><b>NEET-UG 2024.</b> More than 23 lakh sat it. Police made arrests over a leak in Bihar and Jharkhand, but the Supreme Court did not order a full re-exam.</li>
+<li><b>UGC-NET June 2024.</b> It was cancelled the day after more than 9 lakh people sat it. The CBI later found no leak: the screenshot behind the scare was doctored.</li>
+<li><b>Jharkhand, August 2026.</b> The state cancelled 22 past exams after protests. In November the High Court struck down the cancellation of one of them, the 2024 graduate-level exam.</li></ul>
+<h2>Which governments</h2><p>Leaks have happened under many parties. Of the 68 state-level cases Newslaundry counted, 41 were in places the BJP-led NDA governed. The rest were under others, including the Congress, the Samajwadi Party, the BRS and the Trinamool Congress.</p>
+<p class="ad-src">Sources: <a href="https://www.newslaundry.com/amp/story/2024/07/31/10-years-89-paper-leak-cases-48-retests-from-centre-to-states-few-plugs-for-a-leaky-record" target="_blank" rel="noopener">Newslaundry</a> · <a href="https://www.tribuneindia.com/news/india/not-just-2026-neet-over-90-exam-leaks-irregularities-reported-in-two-decades/" target="_blank" rel="noopener">The Tribune on NEET 2024 and others</a> · <a href="https://news.careers360.com/neet-ug-2024-ugc-net-nta-high-level-committee-study-functioning-bihar-police-paper-leak-dharmendra-pradhan" target="_blank" rel="noopener">Careers360 on NEET 2024 numbers</a> · <a href="https://www.tribuneindia.com/news/india/no-proof-of-ugc-net-leak-cbi-closes-case" target="_blank" rel="noopener">The Tribune on UGC-NET</a> · <a href="https://theprint.in/india/education/cbi-report-ugc-net-case-lets-off-juvenile-after-counselling/2470125" target="_blank" rel="noopener">ThePrint on UGC-NET</a> · <a href="https://news.careers360.com/jharkhand-high-court-quashes-govts-decision-cancel-jssc-cgl-exam-2024/amp" target="_blank" rel="noopener">PTI on Jharkhand</a> · <a href="https://www.deccanherald.com/amp/story/india/three-government-recruitment-exams-cancelled-in-uttarakhand-1176788.html" target="_blank" rel="noopener">Deccan Herald on Uttarakhand</a> · <a href="https://www.tribuneindia.com/news/haryana/police-job-paper-leaked-hssc-cancels-exams-294639" target="_blank" rel="noopener">The Tribune on Haryana</a> · <a href="https://news.careers360.com/reet-2021-rajasthan-govt-cancels-level-2-exam/amp" target="_blank" rel="noopener">Careers360 on REET</a></p>
+<h2>Every exam we counted</h2></div><div class="viz-tb"><table class="ctable"><thead><tr><th>Year</th><th>Exam</th><th>Where</th><th>Candidates</th><th>What happened</th></tr></thead><tbody><tr><td>2026</td><td><b>Teacher Eligibility Test (TET)</b></td><td>Maharashtra</td><td>4 lakh</td><td>Cancelled the day before, after a police raid in Bhiwandi found the paper being offered for about ₹1.5 crore.<br><a href="https://ommcomnews.com/india-news/more-will-be-arrested-soon-police-on-tet-exam-paper-leak-in-maharashtra/" target="_blank" rel="noopener">Ommcom News, IANS</a> · <a href="https://education.sakshi.com/en/eligibility-tests/education-news/tet-2026-exam-cancelled-after-paper-leak-check-latest-update-196248" target="_blank" rel="noopener">Sakshi Education</a></td></tr><tr><td>2026</td><td><b>NEET-UG, medical entrance</b></td><td>All India</td><td>22 lakh</td><td>Held on 3 May and cancelled on 12 May. The CBI is investigating. It was held again on 21 June.<br><a href="https://tribuneindia.com/news/india/from-paper-leaks-to-policy-tweaks-education-sector-sees-testing-year" target="_blank" rel="noopener">The Tribune</a> · <a href="https://www.oneindia.com/india/neet-ug-2026-row-what-are-the-major-entrance-and-recruitment-exams-cancelled-over-paper-leaks-in-th-8085043.html" target="_blank" rel="noopener">Oneindia</a></td></tr><tr><td>2025</td><td><b>Graduate-level exam (UKSSSC)</b></td><td>Uttarakhand</td><td>1 lakh</td><td>Three pages got out of a centre in Haridwar on 21 September. The exam was cancelled on 11 October after protests.<br><a href="https://news.careers360.com/uksssc-paper-leak-uttarakhand-government-cancels-graduate-level-examination-to-be-held-within-3-months/amp" target="_blank" rel="noopener">Careers360, PTI</a> · <a href="https://www.outlookindia.com/national/uttarakhand-cancels-graduate-level-exam-after-paper-leak-fresh-test-in-three-months" target="_blank" rel="noopener">Outlook</a></td></tr><tr><td>2024</td><td><b>Teacher recruitment (BPSC TRE-3)</b></td><td>Bihar</td><td>3.75 lakh</td><td>The paper leaked before the exam on 15 March. It was held again in July.<br><a href="https://www.deccanherald.com/amp/story/india%2Fbihar%2Fbihar-cancels-teachers-recruitment-exam-following-question-paper-leak-2945031" target="_blank" rel="noopener">Deccan Herald</a> · <a href="https://udayavani.com/english-news/bpsc-announces-fresh-dates-for-teacher-recruitment-exam-that-was-cancelled-due-to-paper-leak" target="_blank" rel="noopener">PTI, Udayavani</a></td></tr><tr><td>2024</td><td><b>Police Constable</b></td><td>Uttar Pradesh</td><td>48 lakh</td><td>The biggest one here. Held on 17 and 18 February, and cancelled on 24 February.<br><a href="https://www.tribuneindia.com/news/uttar-pradesh/up-government-cancels-police-constable-recruitment-exam-orders-re-examination-594134" target="_blank" rel="noopener">The Tribune, PTI</a> · <a href="https://thewire.in/rights/uttar-pradesh-exams-cancellations-protests" target="_blank" rel="noopener">The Wire</a></td></tr><tr><td>2024</td><td><b>Review Officer (UPPSC RO/ARO)</b></td><td>Uttar Pradesh</td><td>10.76 lakh</td><td>Held on 11 February and cancelled on 2 March after leak reports and protests. The headcount is of applicants.<br><a href="https://thewire.in/rights/uttar-pradesh-exams-cancellations-protests" target="_blank" rel="noopener">The Wire</a> · <a href="https://swarajyamag.com/amp/story/uttar-pradesh%2Fdespite-yogis-earnest-push-uttar-pradeshs-government-exam-problem-is-unrelenting" target="_blank" rel="noopener">Swarajya</a></td></tr><tr><td>2024</td><td><b>Graduate-level exam (JSSC-CGL)</b></td><td>Jharkhand</td><td>0.54 lakh</td><td>One of the papers held on 28 January leaked and was cancelled. The headcount is for Ranchi centres that day.<br><a href="https://news.careers360.com/jssc-cgl-2024-third-shift-paper-leak-former-cm-demands-cbi-investigation/amp" target="_blank" rel="noopener">Careers360</a></td></tr><tr><td>2023</td><td><b>Police Constable</b></td><td>Bihar</td><td>18 lakh</td><td>Cancelled two days after the first papers on 1 October. The later exam dates were put off too.<br><a href="https://www.devdiscourse.com/article/law-order/2998396-bihar-police-arrests-four-in-constable-exam-paper-leak-scandal" target="_blank" rel="noopener">Devdiscourse</a> · <a href="https://newsonair.gov.in/bihar-police-constable-exam-2023-cancelled-due-to-cheating-and-paper-leaks" target="_blank" rel="noopener">News On AIR</a></td></tr><tr><td>2023</td><td><b>Assistant Engineer (TSPSC)</b></td><td>Telangana</td><td>0.55 lakh</td><td>Two commission employees were among nine people arrested. The exam was cancelled.<br><a href="https://thewire.in/rights/telangana-exam-paper-leak-protests" target="_blank" rel="noopener">The Wire</a> · <a href="https://news.careers360.com/tspsc-cancels-3-more-recruitment-tests-amid-opposition-protests-over-exam-paper-leak/amp" target="_blank" rel="noopener">Careers360, PTI</a></td></tr><tr><td>2023</td><td><b>Junior Clerk</b></td><td>Gujarat</td><td>9.53 lakh</td><td>Called off hours before it was due to start. The Anti-Terrorist Squad arrested 15 people that day.<br><a href="https://udayavani.com/?p=1419694" target="_blank" rel="noopener">PTI, Udayavani</a> · <a href="https://theprint.in/india/gujarat-junior-clerk-recruitment-exam-put-off-after-question-paper-leak-ats-arrests-16-people/1341698" target="_blank" rel="noopener">ThePrint</a></td></tr><tr><td>2022</td><td><b>Group-I prelims (TSPSC)</b></td><td>Telangana</td><td>2.86 lakh</td><td>Held in October 2022 and cancelled in March 2023, after papers were found to have leaked from inside the commission.<br><a href="https://www.thenewsminute.com/telangana/telangana-hc-cancels-group-1-prelims-orders-re-exam" target="_blank" rel="noopener">The News Minute</a> · <a href="https://newsmeter.in/regional/telangana/tspsc-paper-leak-group-i-aee-dao-exams-cancelled-709562" target="_blank" rel="noopener">NewsMeter</a></td></tr><tr><td>2022</td><td><b>Police Sub-Inspector</b></td><td>Jammu and Kashmir</td><td>0.97 lakh</td><td>Cancelled in July 2022 over irregularities in the selection. The administration asked for a CBI inquiry.<br><a href="https://news.careers360.com/jammu-and-kashmir-lg-cancels-police-si-recruitment-recommends-cbi-probe/amp" target="_blank" rel="noopener">Careers360, PTI</a></td></tr><tr><td>2022</td><td><b>Civil services prelims (67th BPSC)</b></td><td>Bihar</td><td>6 lakh</td><td>The paper got out just before the exam on 8 May, and it was cancelled the same day.<br><a href="https://www.pressreader.com/india/hindustan-times-bathinda/20220509/281981791174842" target="_blank" rel="noopener">Hindustan Times</a> · <a href="https://www.deccanherald.com/india/bihar-bpsc-cancels-exam-after-paper-gets-leaked-1107644.html" target="_blank" rel="noopener">Deccan Herald</a></td></tr><tr><td>2022</td><td><b>Police Constable</b></td><td>Himachal Pradesh</td><td>0.69 lakh</td><td>Held in March and cancelled in May after a leak. Police had arrested 171 people from 10 states by June. The headcount is from the repeat exam.<br><a href="https://news.careers360.com/over-69000-candidates-take-hp-police-constable-recruitment-test/amp" target="_blank" rel="noopener">Careers360, PTI</a> · <a href="https://news.careers360.com/himachal-pradesh-written-exam-recruit-police-constables-cancelled-reports-of-paper-leak-surface/amp" target="_blank" rel="noopener">Cancellation</a></td></tr><tr><td>2021</td><td><b>Head Clerk</b></td><td>Gujarat</td><td>0.88 lakh</td><td>Police traced the leak to a printing press in Ahmedabad. The exam was cancelled.<br><a href="https://news.careers360.com/guj-exam-for-recruitment-govt-posts-cancelled-after-paper-leak-key-accused-held-gujarat-head-clerk-scam/amp" target="_blank" rel="noopener">Careers360, PTI</a> · <a href="https://thewire.in/government/gujarats-recruitment-scam-model-11-papers-leaked-201-accused-but-no-action-taken" target="_blank" rel="noopener">The Wire</a></td></tr><tr><td>2021</td><td><b>Teacher Eligibility Test (UPTET)</b></td><td>Uttar Pradesh</td><td>20 lakh</td><td>The paper spread on WhatsApp, and the exam was called off on the morning it was due. 23 people were arrested. It was held again in January 2022.<br><a href="https://news.careers360.com/uptet-cancelled-2021-exam-after-paper-leak-23-arrested-uttar-pradesh/amp" target="_blank" rel="noopener">Careers360, PTI</a> · <a href="https://www.deccanherald.com/india/up-tet-2021-question-paper-leaked-exam-cancelled-1055389.html" target="_blank" rel="noopener">Deccan Herald</a></td></tr><tr><td>2021</td><td><b>Police Sub-Inspector</b></td><td>Karnataka</td><td>0.54 lakh</td><td>Rigged, not leaked: answer sheets were altered after the exam. The state cancelled the results and ordered a fresh exam.<br><a href="https://www.deccanherald.com/india/karnataka/karnataka-govt-cancels-scam-hit-psi-recruitment-fresh-exam-soon-1104999.html" target="_blank" rel="noopener">Deccan Herald</a> · <a href="https://www.freepressjournal.in/education/karnataka-high-court-supports-governments-decision-psi-exam-cancelled-due-to-widespread-irregularities" target="_blank" rel="noopener">Free Press Journal</a></td></tr><tr><td>2021</td><td><b>Police Sub-Inspector</b></td><td>Rajasthan</td><td>3.83 lakh</td><td>The High Court scrapped it in August 2025 over a paper leak and rigging, and the Supreme Court refused to step in on 4 May 2026. The candidates have to sit it again.<br><a href="https://www.lokmattimes.com/national/raj-si-recruitment-exam-2021-to-be-reconducted-only-383-lakh-original-candidates-eligible/amp/" target="_blank" rel="noopener">Lokmat Times</a> · <a href="https://www.thestatesman.com/india/rajasthan-hc-upholds-single-judge-bench-verdict-cancelling-si-recruitment-exam-2021-1503577766.html" target="_blank" rel="noopener">The Statesman</a></td></tr></tbody></table></div><!-- Ministry Accountability Box -->
+<div class="slabel" style="margin:0 20px 0;">🏛 Ministry Accountability, Who Was in Charge &amp; What They Did</div>
+<div class="ctable-outer" style="margin:4px 20px 12px;">
+<table class="ctable">
 <thead><tr>
-  <th>Party / Alliance</th><th>States Governed</th><th style="text-align:right">Avg % of Budget</th><th style="text-align:right">Avg Absolute Cost</th><th>Trend Since Coming to Power</th><th>Notable</th>
+  <th style="min-width:160px">Minister of Education</th>
+  <th style="min-width:90px">Tenure</th>
+  <th style="min-width:180px">Major Leaks During Tenure</th>
+  <th style="min-width:200px">Action Taken</th>
+  <th style="min-width:120px">Resigned / Sacked?</th>
 </tr></thead>
 <tbody>
-<tr style="background:#fff8f0"><td><b>AAP</b></td><td>Punjab</td><td style="text-align:right;font-weight:700;color:#a1503f">19%</td><td style="text-align:right">₹14,850 Cr avg</td><td><span style="color:#a1503f;font-weight:700">↑ Highest increase on entry</span></td><td>Free electricity model copied by all parties</td></tr>
-<tr><td><b>Congress</b></td><td>Karnataka, Telangana, HP, Himachal</td><td style="text-align:right;font-weight:700;color:#a1503f">17%</td><td style="text-align:right">₹21,400 Cr avg</td><td><span style="color:#a1503f;font-weight:700">↑ Sharp jump on election win</span></td><td>Guarantee model, 5 promises pre-election</td></tr>
-<tr style="background:#fff8f0"><td><b>BJP</b></td><td>MP, Raj, UP, Guj, Har, CG, Odi, Delhi, etc.</td><td style="text-align:right;font-weight:700;color:#935116">11-14%</td><td style="text-align:right">₹8,600 Cr avg</td><td><span style="color:#935116;font-weight:700">↑ Moderate increase, matching rivals</span></td><td>Ladli Behna / Ladki Bahin pattern; in Delhi, largely retained AAP's existing subsidies after Feb 2025</td></tr>
-<tr><td><b>Regional (DMK, TMC, JMM, etc.)</b></td><td>TN, WB, Jharkhand, Sikkim, etc.</td><td style="text-align:right;font-weight:700;color:#935116">13%</td><td style="text-align:right">₹9,200 Cr avg</td><td><span style="color:#935116;font-weight:700">↑ Steady rise each term</span></td><td>State-specific identity-based freebies</td></tr>
+<tr>
+  <td><b>Dharmendra Pradhan</b><br><small style="color:var(--muted)">BJP · Rajya Sabha, Odisha</small></td>
+  <td style="font-size:11px;">Jul 2021, 25 Jul 2026</td>
+  <td style="font-size:11px;">NEET-UG 2024 and 2026. UGC-NET 2024 was also cancelled, but the CBI later found no leak.</td>
+  <td style="font-size:11px;line-height:1.5;">Defended NTA in Parliament (May 2024). Announced NTA restructuring (Jul 2024) after SC pressure. Refused full NEET 2024 cancellation. Passed Public Examinations Act 2024, <b>zero convictions under it as of Jun 2026.</b></td>
+  <td><span class="st st-bailed">Yes, resigned 25 Jul 2026 after NEET-UG 2026 leak protests</span></td>
+</tr>
+<tr style="border-left:3px solid var(--accent)">
+  <td><b>Pralhad Joshi</b><br><small style="color:var(--muted)">BJP · Dharwad MP, Karnataka</small></td>
+  <td style="font-size:11px;">26 Jul 2026, Present (additional charge)</td>
+  <td style="font-size:11px;">None reported yet</td>
+  <td style="font-size:11px;line-height:1.5;">Took charge the day after Pradhan resigned; also holds Consumer Affairs, Food &amp; Public Distribution and New &amp; Renewable Energy. Chaired a first review of the ministry on 26 Jul 2026. No full-time Education Minister named as of 26 Sept 2026.</td>
+  <td><span class="st st-ongoing">Serving</span></td>
+</tr>
+<tr style="background:#faf6f0">
+  <td><b>Ramesh Pokhriyal 'Nishank'</b><br><small style="color:var(--muted)">BJP · Haridwar MP, Uttarakhand</small></td>
+  <td style="font-size:11px;">Jul 2019, Jul 2021</td>
+  <td style="font-size:11px;">NEET/JEE COVID postponements · Early state exam leaks</td>
+  <td style="font-size:11px;">No accountability action on leaks. Resigned Jul 2021 citing health.</td>
+  <td><span class="st st-bailed">Resigned (health)</span></td>
+</tr>
 </tbody>
 </table>
 </div>
 
-<div style="padding:0 20px 16px;">
-<div class="sbox" style="font-size:12px;margin:0 0 8px;"><b>Correction:</b> AAP lost power in Delhi in the February 2025 Assembly election; BJP's Rekha Gupta became Chief Minister, ending 27 years without a BJP government there. AAP now governs Punjab only. The figures above predate that change and have not yet been recomputed on a Punjab-only basis, so treat the 19%/₹14,850 Cr AAP row as provisional until we can re-source it; Delhi's own current numbers (BJP, 14% of budget) are in the state-by-state tracker above.</div>
-<div class="sbox" style="font-size:12px;margin:0;">
-  <b>Key finding:</b> Even accounting for Delhi's change of government, high-welfare-spend states cluster around a similar range regardless of party, Congress-run states currently show the highest average (17%), with BJP and regional-party states somewhat lower. Karnataka under Congress jumped from 8% to 22% of budget, the highest in India. Punjab under AAP carries the most dangerous debt trajectory at 47% of GSDP. The 16th Finance Commission is reviewing whether freebie spending should count against FRBM limits.
-</div>
+</details><!--EXAMS:END-->
 </div>
 
+<div class="pane" id="pane-parties">
+<!--MONEY:START--><style>.iwv{padding:14px 20px}.iwv:not([data-on]){min-height:760px}main .iwv{padding:0 0 8px}.viz-h{padding:18px 20px 0}.viz-h h2{font:700 26px/1.25 Lora,Georgia,serif;margin:0 0 6px}.viz-h p{font:17px/1.5 'Source Sans 3',sans-serif;color:var(--muted,#5c5348);margin:0;max-width:70ch}details.viz-more{margin:8px 20px 24px;border-top:1px solid var(--border,#ddd5c9)}details.viz-more>summary{cursor:pointer;font:700 17px/1.4 'Source Sans 3',sans-serif;color:var(--accent,#8a3a31);padding:14px 0;min-height:44px}#pane-tax details.viz-more{margin:8px 0 24px}#pane-tax details.viz-more>summary{padding:14px 20px}.viz-more .ad-txt{padding:0!important}.viz-tb{overflow-x:auto}</style><div class="viz-h"><h2>Party money: two jars, eleven years</h2><p>Every coin is ₹50 crore of income the BJP and the Congress declared. Dark coins came through electoral bonds.</p></div>
+<div class="iwv" data-viz="money" data-v="3c9adc42"><noscript>The animation needs JavaScript. The figures are in the tables below.</noscript></div>
+<details class="viz-more"><summary>Explanation, full table and sources</summary><div class="ad-txt"><h2>What this counts</h2>
+<ul><li>It is each party’s total declared income, from the audited accounts it gives the Election Commission, as compiled by the Association for Democratic Reforms (ADR). Over 11 years that is <b>₹25,776 crore</b> for the BJP and <b>₹6,302 crore</b> for the Congress, about 4 to 1.</li>
+<li><b>Income is not only donations.</b> It also includes things like bank interest, membership fees and coupon sales.</li>
+<li><b>The jars show money coming in, not what is left.</b> Parties also spent much of it.</li>
+<li><b>Electoral bonds</b> let people and companies give without the public being told who paid. They ran from 2018 until the Supreme Court struck them down in February 2024. They made up ₹8,252 crore of the BJP’s income and ₹1,952 crore of the Congress’s.</li>
+<li>Only these two parties are drawn, because we could confirm every year for both. Regional parties used bonds heavily too: in 2023-24 the Trinamool Congress received ₹612.42 crore through them and the BRS ₹495.52 crore.</li>
+<li>A large income is not evidence of wrongdoing. Accounts for 2025-26 are not included yet.</li></ul>
+<p class="ad-src">Sources: <a href="https://adrindia.org/content/Analysis-of-income-and-expenditure-of-National-Parties-FY-2024-25" target="_blank" rel="noopener">ADR, 2024-25</a> · <a href="https://theprint.in/india/bjp-tops-income-list-of-national-parties-for-fy-2023-24-with-rs-4340-47-cr-adr/2498868" target="_blank" rel="noopener">ThePrint, 2023-24</a> · <a href="https://www.deccanherald.com/amp/story/india%2Fnational-parties-declare-income-of-rs-3077-crore-in-2022-23-bjp-has-highest-share-2914175" target="_blank" rel="noopener">Deccan Herald, 2022-23</a> · <a href="https://adrindia.org/node/90388" target="_blank" rel="noopener">ADR, 2020-21 and 2021-22</a> · <a href="https://groups.google.com/g/national-ew-news/c/xGdPT44PWsM" target="_blank" rel="noopener">ADR, 2019-20</a> · <a href="https://inkl.com/news/electoral-bonds-worth-over-16k-crore-sold-so-far-bjp-got-in-excess-of-6-5k-crore-till-last-fiscal" target="_blank" rel="noopener">2017-18 and 2018-19</a> · <a href="https://adrindia.org/index.php/node/62201" target="_blank" rel="noopener">ADR, 2016-17</a> · <a href="https://adrindia.org/node/55115" target="_blank" rel="noopener">ADR, 2014-15 and 2015-16</a> · <a href="https://www.adrindia.org/sites/default/files/Part_5_Data_on_Party-Wise_Donations_from_Electoral_Bonds.pdf" target="_blank" rel="noopener">ADR, bonds by year</a> · <a href="https://www.deccanherald.com/amp/story/india%2F40-regional-parties-declare-rs-2532-cr-income-in-fy-23-24-says-adr-report-3721590" target="_blank" rel="noopener">Deccan Herald, regional parties</a></p><h2>Year by year</h2></div><div class="viz-tb"><table class="ctable"><thead><tr><th>Year</th><th>BJP income</th><th>of which bonds</th><th>Congress income</th><th>of which bonds</th></tr></thead><tbody><tr><td><b>2014-15</b></td><td>₹970 crore</td><td>None</td><td>₹593 crore</td><td>None</td></tr><tr><td><b>2015-16</b></td><td>₹571 crore</td><td>None</td><td>₹262 crore</td><td>None</td></tr><tr><td><b>2016-17</b></td><td>₹1,034 crore</td><td>None</td><td>₹225 crore</td><td>None</td></tr><tr><td><b>2017-18</b></td><td>₹1,027 crore</td><td>₹210 crore</td><td>₹199 crore</td><td>₹5 crore</td></tr><tr><td><b>2018-19</b></td><td>₹2,410 crore</td><td>₹1,451 crore</td><td>₹918 crore</td><td>₹383 crore</td></tr><tr><td><b>2019-20</b></td><td>₹3,623 crore</td><td>₹2,555 crore</td><td>₹682 crore</td><td>₹318 crore</td></tr><tr><td><b>2020-21</b></td><td>₹752 crore</td><td>₹22 crore</td><td>₹286 crore</td><td>₹10 crore</td></tr><tr><td><b>2021-22</b></td><td>₹1,917 crore</td><td>₹1,034 crore</td><td>₹541 crore</td><td>₹236 crore</td></tr><tr><td><b>2022-23</b></td><td>₹2,361 crore</td><td>₹1,294 crore</td><td>₹452 crore</td><td>₹171 crore</td></tr><tr><td><b>2023-24</b></td><td>₹4,340 crore</td><td>₹1,686 crore</td><td>₹1,225 crore</td><td>₹828 crore</td></tr><tr><td><b>2024-25</b></td><td>₹6,769 crore</td><td>None</td><td>₹918 crore</td><td>None</td></tr></tbody></table></div></details><!--MONEY:END-->
+</div>
+
+<div class="pane" id="pane-freebies">
+<!--DEBT:START--><style>.iwv{padding:14px 20px}.iwv:not([data-on]){min-height:760px}main .iwv{padding:0 0 8px}.viz-h{padding:18px 20px 0}.viz-h h2{font:700 26px/1.25 Lora,Georgia,serif;margin:0 0 6px}.viz-h p{font:17px/1.5 'Source Sans 3',sans-serif;color:var(--muted,#5c5348);margin:0;max-width:70ch}details.viz-more{margin:8px 20px 24px;border-top:1px solid var(--border,#ddd5c9)}details.viz-more>summary{cursor:pointer;font:700 17px/1.4 'Source Sans 3',sans-serif;color:var(--accent,#8a3a31);padding:14px 0;min-height:44px}#pane-tax details.viz-more{margin:8px 0 24px}#pane-tax details.viz-more>summary{padding:14px 20px}.viz-more .ad-txt{padding:0!important}.viz-tb{overflow-x:auto}</style><div class="viz-h"><h2>State debt: whose balloon is floating away?</h2><p>A bigger balloon means more money owed. A higher one means the debt is heavier for that state’s economy.</p></div>
+<div class="iwv" data-viz="debt" data-v="3c9adc42"><noscript>The animation needs JavaScript. The figures are in the tables below.</noscript></div>
+<details class="viz-more"><summary>Explanation, every state, welfare schemes and sources</summary><div class="ad-txt"><h2>How to read it</h2>
+<ul><li><b>Size</b> is how much the state owes in rupees. <b>Height</b> is that debt compared with the state’s whole economy for a year. At 40%, a state owes ₹40 for every ₹100 its economy makes.</li>
+<li>A big state can owe a lot and still float low. Maharashtra owes the second-largest amount but sits near the bottom, because its economy is so large.</li>
+<li>Total state debt went from ₹25.10 lakh crore in March 2014 to a planned ₹104.28 lakh crore in March 2026, about 4.2 times. Compared with the size of the economy it rose from 22% to 29.2%, with a peak of 31% in March 2021, the Covid year.</li>
+<li>2025 is a revised estimate and 2026 a budget plan. Final figures may differ. Andhra Pradesh’s 2014 figure is from before Telangana was split off, so its fall in 2015 is not a real cut in debt. Telangana is compared with 2016, its first year with both figures.</li>
+<li>Debt can pay for roads and schools as well as subsidies. This chart does not show what the money was spent on.</li></ul>
+<p class="ad-src">Sources: <a href="https://rbi.org.in/scripts/PublicationsView.aspx?id=23728" target="_blank" rel="noopener">RBI, State Finances 2025-26, Statement 19 (rupees)</a> · <a href="https://rbi.org.in/scripts/PublicationsView.aspx?id=23729" target="_blank" rel="noopener">RBI, Statement 20 (share of the economy)</a></p><h2>Every state</h2></div><div class="viz-tb"><table class="ctable"><thead><tr><th>State</th><th>Owed, March 2014</th><th>Owed, March 2026 (plan)</th><th>Share of economy, 2014</th><th>Share of economy, 2026</th></tr></thead><tbody><tr><td><b>Arunachal Pradesh</b></td><td>₹4,708 crore</td><td>₹30,881 crore</td><td>32.3%</td><td>59.8%</td></tr><tr><td><b>Nagaland</b></td><td>₹8,352 crore</td><td>₹23,462 crore</td><td>50.3%</td><td>47.0%</td></tr><tr><td><b>Punjab</b></td><td>₹1.02 lakh crore</td><td>₹4.14 lakh crore</td><td>30.8%</td><td>46.4%</td></tr><tr><td><b>Himachal Pradesh</b></td><td>₹33,878 crore</td><td>₹1.10 lakh crore</td><td>35.7%</td><td>42.8%</td></tr><tr><td><b>Manipur</b></td><td>₹7,089 crore</td><td>₹23,547 crore</td><td>43.8%</td><td>39.2%</td></tr><tr><td><b>Meghalaya</b></td><td>₹6,586 crore</td><td>₹26,040 crore</td><td>28.7%</td><td>39.1%</td></tr><tr><td><b>West Bengal</b></td><td>₹2.59 lakh crore</td><td>₹7.90 lakh crore</td><td>36.7%</td><td>38.9%</td></tr><tr><td><b>Sikkim</b></td><td>₹3,343 crore</td><td>₹22,024 crore</td><td>24.1%</td><td>38.6%</td></tr><tr><td><b>Bihar</b></td><td>₹88,623 crore</td><td>₹4.04 lakh crore</td><td>27.9%</td><td>36.8%</td></tr><tr><td><b>Rajasthan</b></td><td>₹1.28 lakh crore</td><td>₹7.15 lakh crore</td><td>23.3%</td><td>35.9%</td></tr><tr><td><b>Kerala</b></td><td>₹1.26 lakh crore</td><td>₹5.07 lakh crore</td><td>27.0%</td><td>35.5%</td></tr><tr><td><b>Andhra Pradesh</b></td><td>₹1.96 lakh crore</td><td>₹6.45 lakh crore</td><td>42.3%</td><td>35.4%</td></tr><tr><td><b>Mizoram</b></td><td>₹6,216 crore</td><td>₹14,516 crore</td><td>60.4%</td><td>33.2%</td></tr><tr><td><b>Madhya Pradesh</b></td><td>₹96,359 crore</td><td>₹5.31 lakh crore</td><td>21.9%</td><td>31.3%</td></tr><tr><td><b>Tripura</b></td><td>₹8,736 crore</td><td>₹30,748 crore</td><td>34.1%</td><td>30.5%</td></tr><tr><td><b>Haryana</b></td><td>₹79,609 crore</td><td>₹4.03 lakh crore</td><td>19.9%</td><td>29.9%</td></tr><tr><td><b>Chhattisgarh</b></td><td>₹26,076 crore</td><td>₹1.89 lakh crore</td><td>12.6%</td><td>29.8%</td></tr><tr><td><b>Tamil Nadu</b></td><td>₹1.80 lakh crore</td><td>₹10.43 lakh crore</td><td>18.5%</td><td>29.2%</td></tr><tr><td><b>Uttar Pradesh</b></td><td>₹2.66 lakh crore</td><td>₹8.84 lakh crore</td><td>28.3%</td><td>28.7%</td></tr><tr><td><b>Assam</b></td><td>₹30,967 crore</td><td>₹2.07 lakh crore</td><td>17.4%</td><td>27.9%</td></tr><tr><td><b>Telangana</b></td><td>Not yet formed</td><td>₹4.94 lakh crore</td><td>15.7% (2016)</td><td>27.5%</td></tr><tr><td><b>Karnataka</b></td><td>₹1.39 lakh crore</td><td>₹8.14 lakh crore</td><td>17.0%</td><td>26.5%</td></tr><tr><td><b>Goa</b></td><td>₹13,277 crore</td><td>₹35,608 crore</td><td>37.0%</td><td>25.7%</td></tr><tr><td><b>Jharkhand</b></td><td>₹37,840 crore</td><td>₹1.41 lakh crore</td><td>20.1%</td><td>25.4%</td></tr><tr><td><b>Uttarakhand</b></td><td>₹30,305 crore</td><td>₹1.09 lakh crore</td><td>20.3%</td><td>25.3%</td></tr><tr><td><b>Odisha</b></td><td>₹50,471 crore</td><td>₹2.16 lakh crore</td><td>17.0%</td><td>20.3%</td></tr><tr><td><b>Maharashtra</b></td><td>₹3.09 lakh crore</td><td>₹9.37 lakh crore</td><td>18.8%</td><td>19.0%</td></tr><tr><td><b>Gujarat</b></td><td>₹1.89 lakh crore</td><td>₹5.34 lakh crore</td><td>23.3%</td><td>17.9%</td></tr></tbody></table></div><div class="ad-txt"><h2>Main welfare schemes by state</h2><p>Last checked 3 October 2026. Some schemes may have changed since.</p></div><div class="viz-tb"><table class="ctable"><thead><tr><th>State</th><th>Chief Minister and party</th><th>Key schemes</th></tr></thead><tbody><tr><td>Karnataka</td><td>D.K. Shivakumar<br/><small style="color:var(--muted)">Congress · since 3 Jun 2026</small><br/><small style="color:var(--muted)">Siddaramaiah stepped down May 2026</small></td><td>Gruha Jyoti 200 units free · Gruha Lakshmi ₹2000/woman/month · Anna Bhagya 10kg rice · Shakti free bus · Yuva Nidhi ₹3000 unemployed</td></tr>
+<tr><td>Maharashtra</td><td>Devendra Fadnavis<br/><small style="color:var(--muted)">BJP-Mahayuti</small></td><td>Ladki Bahin ₹1500/month · Namo Shetkari farm relief · Crop loan waiver ₹1L · Free pilgrimage seniors</td></tr>
+<tr><td>Tamil Nadu</td><td>C. Joseph Vijay<br/><small style="color:var(--muted)">TVK · since 10 May 2026</small><br/><small style="color:var(--muted)">DMK lost 2026 election; schemes below are DMK-era</small></td><td>Kalaignar Magalir Urimai ₹1000/month · Free electricity 100 units · Free bus women · Breakfast Scheme schools · Ungal Thoguthiyil CM</td></tr>
+<tr><td>Andhra Pradesh</td><td>N. Chandrababu Naidu<br/><small style="color:var(--muted)">TDP-BJP</small></td><td>Super Six: Free LPG cylinder · Free bus women · Deepam ₹1500/month · Annadata Sukhibhava farmers · Anna Canteen meals</td></tr>
+<tr><td>Telangana</td><td>Revanth Reddy<br/><small style="color:var(--muted)">Congress</small></td><td>Rythu Bharosa ₹12K/farmer · Free agriculture power · Mahalakshmi free bus women · Indiramma housing · Fee reimbursement</td></tr>
+<tr><td>Punjab</td><td>Bhagwant Mann<br/><small style="color:var(--muted)">AAP</small></td><td>Free electricity 300 units/month · ₹1000/month women · Aam Aadmi Clinics free medicines · Free school uniforms · Free bus women</td></tr>
+<tr><td>Rajasthan</td><td>Bhajan Lal Sharma<br/><small style="color:var(--muted)">BJP</small></td><td>Free electricity 100 units · Mukhyamantri Ayushman Arogya insurance · Palanhar yojana · Indira Gandhi Smartphone (Congress era retained)</td></tr>
+<tr><td>Madhya Pradesh</td><td>Mohan Yadav<br/><small style="color:var(--muted)">BJP</small></td><td>Ladli Behna ₹1500/month · Free rice PDS 35kg · PM Awas rural housing supplement · Mukhyamantri Teerth Darshan pilgrimage</td></tr>
+<tr><td>Uttar Pradesh</td><td>Yogi Adityanath<br/><small style="color:var(--muted)">BJP</small></td><td>Free ration 5kg (80Cr nationally) · Mukhyamantri Kanya Sumangala · Free electricity BPL 100 units · Kisan Karj Mafi partial</td></tr>
+<tr><td>Delhi</td><td>Rekha Gupta<br/><small style="color:var(--muted)">BJP</small></td><td>200 units free electricity · Free water 20KL/month · Free DTC bus women · Mohalla Clinics · Free medicines (AAP schemes retained)</td></tr>
+<tr><td>Jharkhand</td><td>Hemant Soren<br/><small style="color:var(--muted)">JMM</small></td><td>Maiya Samman ₹2500/month women · Free rice 5kg · Abua Awas housing · Free electricity 100 units BPL</td></tr>
+<tr><td>West Bengal</td><td>Suvendu Adhikari<br/><small style="color:var(--muted)">BJP · since 9 May 2026</small><br/><small style="color:var(--muted)">TMC lost 2026 election; schemes below are TMC-era</small></td><td>Lakshmir Bhandar ₹1000/month · Kanyashree · Rupashree marriage grant ₹25K · Free ration · Swasthya Sathi health insurance</td></tr>
+<tr><td>Bihar</td><td>Samrat Choudhary<br/><small style="color:var(--muted)">BJP-JDU NDA · since 15 Apr 2026</small><br/><small style="color:var(--muted)">Nitish Kumar moved to Rajya Sabha</small></td><td>Mukhyamantri Kanya Utthan ₹50K girls · Free cycles girls · Har Ghar Bijli 50 units BPL · Jeevika SHG support</td></tr>
+<tr><td>Odisha</td><td>Mohan Majhi<br/><small style="color:var(--muted)">BJP</small></td><td>Subhadra Yojana ₹10K/year women · KALIA farmer ₹10K/year · Free ration · Mission Shakti SHG support</td></tr>
+<tr><td>Gujarat</td><td>Bhupendra Patel<br/><small style="color:var(--muted)">BJP</small></td><td>Free electricity farmers · Mukhyamantri Mahila Utkarsh ₹1L SHG loans · Free LPG BPL · Kisan Suryoday solar power</td></tr>
+<tr><td>Chhattisgarh</td><td>Vishnu Deo Sai<br/><small style="color:var(--muted)">BJP</small></td><td>Mahtari Vandan ₹1000/month women · Free rice 35kg · PM Awas Plus supplement · Free electricity 100 units</td></tr>
+<tr><td>Kerala</td><td>V.D. Satheesan<br/><small style="color:var(--muted)">Congress-UDF · since 18 May 2026</small><br/><small style="color:var(--muted)">LDF lost 2026 election; schemes below are LDF-era</small></td><td>Free ration PDS · Aashraya housing · Fee waiver professional colleges · Free medicines public hospitals · Karunya health</td></tr>
+<tr><td>Haryana</td><td>Nayab Singh Saini<br/><small style="color:var(--muted)">BJP</small></td><td>Lado Protsahan ₹2.1L girls at birth · Free bus travel women · Mukhyamantri Parivar Samridhi ₹6K/year · PM Kisan top-up</td></tr>
+<tr><td>Assam</td><td>Himanta Biswa Sarma<br/><small style="color:var(--muted)">BJP</small></td><td>Orunodoi ₹1250/month women · Free rice 5kg · Mukhyamantri Mahila Udyamita · Arunodoi 2.0 expansion</td></tr>
+<tr><td>Himachal Pradesh</td><td>Sukhwinder Singh Sukhu<br/><small style="color:var(--muted)">Congress</small></td><td>Indira Gandhi Pyari Behna ₹1500/month · Free electricity 125 units · Free bus women · OPS pension restored</td></tr>
+<tr><td>Uttarakhand</td><td>Pushkar Singh Dhami<br/><small style="color:var(--muted)">BJP</small></td><td>Mukhyamantri Mahila Sashaktikaran · Free electricity 100 units BPL · Mukhyamantri Swarojgar loans · Free ration</td></tr>
+<tr><td>Goa</td><td>Pramod Sawant<br/><small style="color:var(--muted)">BJP</small></td><td>Ladli Laxmi · Griha Aadhar ₹3600/month women · Free electricity 100 units BPL · Dayanand Social Security pension</td></tr>
+<tr><td>Manipur</td><td>Y. Khemchand Singh<br/><small style="color:var(--muted)">BJP · since 4 Feb 2026</small><br/><small style="color:var(--muted)">After a year of President's Rule</small></td><td>Free ration · CM-DATTS health scheme · Free textbooks · MGNREGS enhanced wages · Conflict relief packages</td></tr>
+<tr><td>Tripura</td><td>Manik Saha<br/><small style="color:var(--muted)">BJP</small></td><td>Mukhyamantri Matri Pushti Upahaar · Free electricity 75 units BPL · Banglar Bari housing · Free ration BPL</td></tr>
+<tr><td>Meghalaya</td><td>Conrad Sangma<br/><small style="color:var(--muted)">NPP</small></td><td>CM Socio Economic Scheme · Free electricity BPL · Megha Health Insurance · Free textbooks students</td></tr>
+<tr><td>Nagaland</td><td>Neiphiu Rio<br/><small style="color:var(--muted)">NDPP-BJP</small></td><td>Free ration BPL · CM Health Insurance · Startup Mission grants · Free textbooks · Skill development stipends</td></tr>
+<tr><td>Arunachal Pradesh</td><td>Pema Khandu<br/><small style="color:var(--muted)">BJP</small></td><td>CM Krishi Sa Yog farmers · Free electricity BPL · CM Arogya Arunachal health scheme · Free textbooks</td></tr>
+<tr><td>Mizoram</td><td>Lalduhoma<br/><small style="color:var(--muted)">ZPM</small></td><td>Free ration · SEDP social welfare grants · CM Development Project · Free medicines PHC</td></tr>
+<tr><td>Sikkim</td><td>Prem Singh Tamang<br/><small style="color:var(--muted)">SKM</small></td><td>Social Security pension · Old Age Pension ₹3K/month · Free electricity 200 units · Free healthcare state hospitals</td></tr>
+</tbody></table></div></details><!--DEBT:END-->
 <div class="slabel">📡 Live State Budget &amp; Welfare News</div>
 <div id="live-freebies" style="padding:8px 20px 16px;">
   <div style="font-family:'Source Sans 3',sans-serif;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:8px;padding:8px 0;">
@@ -2342,35 +2016,7 @@ body{font-size:14.5px;line-height:1.7}
  </div>
 </div>
 
-<script>
-function filterFB() {
-  const q = (document.getElementById('fb-search')?.value || '').toLowerCase();
-  const f = document.getElementById('fb-filter')?.value || 'all';
-  const rows = document.querySelectorAll('#fb-tbody tr');
-  let count = 0;
-  rows.forEach(row => {
-    const text = row.textContent.toLowerCase();
-    const pct = parseInt(row.dataset.pct || 0);
-    const breach = row.dataset.breach === '1';
-    const party = row.dataset.party || '';
-    let show = text.includes(q);
-    if (show && f === 'high') show = pct >= 15;
-    if (show && f === 'breach') show = breach;
-    if (show && f === 'congress') show = party === 'congress';
-    if (show && f === 'bjp') show = party === 'bjp';
-    if (show && f === 'aap') show = party === 'aap';
-    if (show && f === 'regional') show = party === 'regional';
-    row.style.display = show ? '' : 'none';
-    if (show) count++;
-  });
-  const el = document.getElementById('fb-count');
-  if (el) el.textContent = count + ' states shown';
-}
-document.addEventListener('DOMContentLoaded', () => {
-  const el = document.getElementById('fb-count');
-  if (el) el.textContent = '29 states shown';
-});
-</script>
+
 
 
 </div>
@@ -3221,243 +2867,6 @@ Democracy's press freedom rests on one axiom: the government and the press are a
 </div>
 
 
-<div style="height:1px;background:var(--border);margin:28px 20px;"></div>
-
-
-<div class="slabel">📋 Exam Leaks · Paper Leak Tracker 2021 to 2026</div>
-
-<div class="slabel" id="paper-leak-section">📌 India Exam Paper Leak Scandal · One Resignation, Institutions Largely Unreformed</div>
-<div class="card" style="border-left:3px solid var(--red);margin:0 20px 2px;">
-  <div class="cdate"><time datetime="2026-05-01">May to July 2026</time> <span style="font-size:9px;font-weight:800;padding:2px 8px;border-radius:4px;background:#dcfce7;color:#166534;border:1px solid #86efac;text-transform:uppercase;letter-spacing:.5px">Minister resigned</span></div>
-  <div class="hl">India Exam Paper Leak Scandal · NEET, UGC-NET, Police &amp; State PSC Papers Leaked, Systemic Failure of NTA &amp; Exam Bodies</div>
-  <div class="meta"><span class="tag red">Paper Leak</span> <span class="tag red">Accountability</span> <span class="ct">⚖ Supreme Court · CBI · NTA</span></div>
-  <ul class="buls">
-    <li><b>NEET-UG 2026:</b> Physics paper leaked; roughly 22.7 lakh students sat a re-examination. Weeks of Jantar Mantar protests and a 26-day hunger strike by Sonam Wangchuk followed, demanding Education Minister Dharmendra Pradhan's resignation.</li>
-    <li><b>Outcome, 25 July 2026:</b> Pradhan resigned; Pralhad Joshi took additional charge of the ministry. FIRs against protesters were dropped and compensation promised to victims' families. We have not found evidence that any NTA official has faced formal action.</li>
-    <li><b>NEET-UG 2024:</b> Paper leaked in Patna, Godhra &amp; Hazaribagh for ₹30 to 32 lakh; roughly 24 lakh students affected that year. CBI arrested coaching operators. SC, "you are ruining futures of millions."</li>
-    <li><b>UGC-NET June 2024:</b> Leaked on Darknet/Telegram, exam scrapped within 24 hrs; 9.08 lakh candidates affected. Shifted away from NTA.</li>
-    <li><b>UP Police Constable 2024:</b> 48 lakh candidates; paper leaked from Ahmedabad warehouse. Exam cancelled, re-exam held, 244 arrested.</li>
-    <li><b>Pattern:</b> BPSC, Rajasthan SI, TSPSC, Bihar Constable, 50+ leaks since 2020. A 2024 anti-paper-leak law was enacted; institutional (NTA-level) accountability remains the open question.</li>
-  </ul>
-  <div class="srcs">
-    <a class="src" href="https://www.thehindu.com" target="_blank">The Hindu</a>
-    <a class="src" href="https://www.livelaw.in" target="_blank">LiveLaw</a>
-    <a class="src" href="https://indianexpress.com" target="_blank">Indian Express</a>
-  </div>
-</div>
-
-<div class="slabel" style="margin-top:12px;">📋 Paper Leak Tracker · NEET, CBSE &amp; All Major Exams · 2021 to 2026</div>
-
-<div style="padding:6px 20px 4px;">
-  <div class="sbox blue" style="margin:0 0 8px;font-size:12px;line-height:1.6;">
-    <b>Coverage:</b> NEET-UG · CBSE Class 10 &amp; 12 Boards · UGC-NET · JEE · State PSC/Police exams. Each row shows who headed the Education Ministry at the time, whether investigation was ordered, and the outcome. The Union Ministry of Education oversees NTA (NEET/JEE/UGC-NET) and CBSE directly.
- </div>
-</div>
-
-<div class="ctable-outer" style="margin:0 20px 12px;">
-<table class="ctable">
-<thead><tr>
-  <th style="min-width:55px">Year</th>
-  <th style="min-width:160px">Exam / Board</th>
-  <th style="min-width:80px">Agency</th>
-  <th style="min-width:140px">Minister of Education<br><small style="font-weight:400;letter-spacing:0">(at time of leak)</small></th>
-  <th style="min-width:80px">Candidates</th>
-  <th style="min-width:200px">What Happened</th>
-  <th style="min-width:180px">Investigation &amp; Result</th>
-  <th style="min-width:95px">Status</th>
-</tr></thead>
-<tbody>
-
-<!-- NEET 2026 -->
-<tr style="border-left:3px solid var(--accent)">
-  <td><b>2026</b></td>
-  <td><b>NEET-UG 2026</b><br><small>National medical entrance</small></td>
-  <td>NTA</td>
-  <td style="font-size:11px;"><b>Dharmendra Pradhan</b><br><small style="color:var(--muted)">Min. of Education Jul 2021 to Jul 2026, resigned</small></td>
-  <td><b style="color:var(--red);">~24 lakh</b></td>
-  <td style="font-size:11px;">Patna/Godhra leak 24 hrs before exam via WhatsApp solver networks. ₹30 to 32L per student. 200+ students received solved papers in Bihar, Gujarat, Jharkhand.</td>
-  <td style="font-size:11px;">CBI FIR; NTA DG removed; SC suo motu intervened; partial re-test ordered; Bihar SIT arrested 18 incl. coaching owner &amp; NTA insider.</td>
-  <td><span class="st st-inquiry">CBI Active</span></td>
-</tr>
-
-<!-- CBSE Class 10 2024 -->
-<tr style="background:#faf6f0;border-left:3px solid #e67e22">
-  <td><b>2024</b></td>
-  <td><b>CBSE Class 10, Hindi &amp; Maths</b><br><small>Board examinations</small></td>
-  <td>CBSE / MoE</td>
-  <td style="font-size:11px;"><b>Dharmendra Pradhan</b><br><small style="color:var(--muted)">Min. of Education</small></td>
-  <td><b style="color:var(--red);">~22 lakh</b></td>
-  <td style="font-size:11px;">Hindi paper (Feb 2024) leaked on WhatsApp within 30 mins of distribution at centres in Delhi, Rajasthan &amp; UP. Maths paper leaked at select Rajasthan centres. CBSE initially denied, then acknowledged "irregularities."</td>
-  <td style="font-size:11px;">CBSE ordered re-exam for Hindi in select regions. Delhi Police FIR; centre supervisors suspended. <b>No independent probe; CBSE chairman not questioned.</b></td>
-  <td><span class="st st-chargesheet">Partial Re-exam</span></td>
-</tr>
-
-<!-- NEET 2024 -->
-<tr style="border-left:3px solid var(--accent)">
-  <td><b>2024</b></td>
-  <td><b>NEET-UG 2024</b><br><small>National medical entrance</small></td>
-  <td>NTA</td>
-  <td style="font-size:11px;"><b>Dharmendra Pradhan</b><br><small style="color:var(--muted)">Min. of Education</small></td>
-  <td><b style="color:var(--red);">24 lakh</b></td>
-  <td style="font-size:11px;">Patna gang leaked paper night before; 67 perfect scorers (720/720), statistically impossible. Grace marks for 1,563 candidates found irregular. Bihar police arrested 13 incl. Hazaribagh jail superintendent.</td>
-  <td style="font-size:11px;">SC refused full cancellation. Grace marks cancelled; re-test for affected. NTA DG removed. CBI took over. <b>No senior NTA/MoE official charge-sheeted.</b></td>
-  <td><span class="st st-ongoing">Probe Ongoing</span></td>
-</tr>
-
-<!-- UGC-NET 2024 -->
-<tr style="background:#faf6f0;border-left:3px solid var(--accent)">
-  <td><b>2024</b></td>
-  <td><b>UGC-NET June 2024</b><br><small>JRF / Asst Prof eligibility</small></td>
-  <td>NTA</td>
-  <td style="font-size:11px;"><b>Dharmendra Pradhan</b><br><small style="color:var(--muted)">Min. of Education</small></td>
-  <td><b style="color:var(--red);">9.08 lakh</b></td>
-  <td style="font-size:11px;">Paper surfaced on Darknet 24 hrs before exam. I4C detected and alerted MoE. Exam was conducted, cancelled next day once leak confirmed. 317 cities affected.</td>
-  <td style="font-size:11px;">Cancelled. CBI probe. Re-exam Sept 2024 under CBSE (not NTA). NTA restructuring announced. <b>No senior arrests.</b></td>
-  <td><span class="st st-chargesheet">Re-exam Done</span></td>
-</tr>
-
-<!-- UP Police 2024 -->
-<tr style="border-left:3px solid #7f8c8d">
-  <td><b>2024</b></td>
-  <td><b>UP Police Constable</b><br><small>60,244 posts</small></td>
-  <td>UPPBPB</td>
-  <td style="font-size:11px;"><b>State, Yogi Adityanath</b><br><small style="color:var(--muted)">UP Chief Minister</small></td>
-  <td><b style="color:var(--red);">48 lakh</b></td>
-  <td style="font-size:11px;">Ahmedabad warehouse leak via WhatsApp before Feb exam. Solved papers circulated across multiple states.</td>
-  <td style="font-size:11px;">Cancelled. STF probe; re-exam Aug 2024; 244 arrested.</td>
-  <td><span class="st st-chargesheet">Re-exam Done</span></td>
-</tr>
-
-<!-- BPSC 2024 -->
-<tr style="background:#faf6f0;border-left:3px solid #7f8c8d">
-  <td><b>2024</b></td>
-  <td><b>BPSC 70th CCE</b><br><small>Bihar civil services</small></td>
-  <td>BPSC</td>
-  <td style="font-size:11px;"><b>State, Nitish Kumar</b><br><small style="color:var(--muted)">Bihar Chief Minister</small></td>
-  <td><b>4.8 lakh</b></td>
-  <td style="font-size:11px;">Bapu Pariksha Parisar centre leak; weeks of student protests across Patna.</td>
-  <td style="font-size:11px;">Single centre re-exam only; full cancellation denied; protesters lathi-charged.</td>
-  <td><span class="st st-ongoing">Partial Re-exam</span></td>
-</tr>
-
-<!-- CBSE Class 12 Economics 2023 -->
-<tr style="border-left:3px solid #e67e22">
-  <td><b>2023</b></td>
-  <td><b>CBSE Class 12, Economics</b><br><small>Board examination</small></td>
-  <td>CBSE / MoE</td>
-  <td style="font-size:11px;"><b>Dharmendra Pradhan</b><br><small style="color:var(--muted)">Min. of Education</small></td>
-  <td><b style="color:var(--red);">~14 lakh</b></td>
-  <td style="font-size:11px;">Economics paper leaked via Telegram hours before exam (Mar 2023). Circulated across Rajasthan, Delhi &amp; Haryana coaching networks. Students at centres received solved papers on phones.</td>
-  <td style="font-size:11px;">CBSE acknowledged leak. Delhi Police arrested 2 (coaching employees). <b>No re-exam; internal moderation only. No MoE accountability statement.</b></td>
-  <td><span class="st st-ongoing">Closed, No Re-exam</span></td>
-</tr>
-
-<!-- TSPSC 2023 -->
-<tr style="background:#faf6f0;border-left:3px solid #7f8c8d">
-  <td><b>2023</b></td>
-  <td><b>TSPSC Group-1</b><br><small>Telangana civil services</small></td>
-  <td>TSPSC</td>
-  <td style="font-size:11px;"><b>State, K. Chandrashekar Rao</b><br><small style="color:var(--muted)">Telangana CM (BRS)</small></td>
-  <td><b>25,000+</b></td>
-  <td style="font-size:11px;">Leaked from commission's own server; chairman's son arrested.</td>
-  <td style="font-size:11px;">Cancelled; chairman removed; CID arrested IT officer. Chargesheeted.</td>
-  <td><span class="st st-chargesheet">Chargesheeted</span></td>
-</tr>
-
-<!-- Rajasthan 2022-23 -->
-<tr style="border-left:3px solid #7f8c8d">
-  <td><b>2022 to 23</b></td>
-  <td><b>Rajasthan Multiple Exams</b><br><small>REET, SI, Patwari, Teacher</small></td>
-  <td>RPSC / RSMSSB</td>
-  <td style="font-size:11px;"><b>State, Ashok Gehlot</b><br><small style="color:var(--muted)">Rajasthan CM (Cong.)</small></td>
-  <td><b style="color:var(--red);">40+ lakh</b></td>
-  <td style="font-size:11px;">15 leak cases in 2021 to 22; organised paper mafia with political links alleged.</td>
-  <td style="font-size:11px;">615 arrested in 33 cases; SIT formed 2023. <b>Main gang leaders still on bail.</b></td>
-  <td><span class="st st-ongoing">SIT Ongoing</span></td>
-</tr>
-
-<!-- CBSE Class 12 Term-1 2022 -->
-<tr style="background:#faf6f0;border-left:3px solid #e67e22">
-  <td><b>2022</b></td>
-  <td><b>CBSE Class 12 Term-1, Psychology, PE, Business Studies</b><br><small>Board exam</small></td>
-  <td>CBSE / MoE</td>
-  <td style="font-size:11px;"><b>Dharmendra Pradhan</b><br><small style="color:var(--muted)">Min. of Education (Jul 2021 to Jul 2026, resigned)</small></td>
-  <td><b style="color:var(--red);">~15 lakh</b></td>
-  <td style="font-size:11px;">Multiple papers leaked 30 to 45 mins before start on WhatsApp/Telegram in Delhi NCR &amp; UP (Nov to Dec 2021 Term-1 exams).</td>
-  <td style="font-size:11px;">CBSE denied systemic leak; no FIR; no re-exam. <b>Zero accountability action by MoE or CBSE.</b></td>
-  <td><span class="st st-ongoing">Denied / Closed</span></td>
-</tr>
-
-<!-- NEET 2021 -->
-<tr style="border-left:3px solid var(--accent)">
-  <td><b>2021</b></td>
-  <td><b>NEET-UG 2021</b><br><small>National medical entrance</small></td>
-  <td>NTA</td>
-  <td style="font-size:11px;"><b>Dharmendra Pradhan</b><br><small style="color:var(--muted)">Min. of Education (Jul 2021 to Jul 2026, resigned)</small></td>
-  <td><b style="color:var(--red);">16.14 lakh</b></td>
-  <td style="font-size:11px;">Jodhpur gang sourced paper from NTA printing press contractor; sold to candidates in Rajasthan &amp; Haryana. Gang active since 2018.</td>
-  <td style="font-size:11px;">Rajasthan SIT arrested 7 (printing press employees, solver coordinator). CBI not involved. No NTA internal inquiry; results not cancelled. <b>Treated as isolated, no systemic review until 2024.</b></td>
-  <td><span class="st st-chargesheet">SIT Chargesheeted</span></td>
-</tr>
-
-<!-- UPTET 2021 -->
-<tr style="background:#faf6f0;border-left:3px solid #7f8c8d">
-  <td><b>2021</b></td>
-  <td><b>UPTET 2021</b><br><small>UP teacher eligibility</small></td>
-  <td>UPMSP</td>
-  <td style="font-size:11px;"><b>State, Yogi Adityanath</b><br><small style="color:var(--muted)">UP Chief Minister</small></td>
-  <td><b>21 lakh</b></td>
-  <td style="font-size:11px;">Delhi printing firm leaked paper hours before exam; director arrested.</td>
-  <td style="font-size:11px;">Cancelled hours before start; re-exam Jan 2022.</td>
-  <td><span class="st st-chargesheet">Re-exam Done</span></td>
-</tr>
-
-</tbody>
-</table>
-</div>
-
-<!-- Ministry Accountability Box -->
-<div class="slabel" style="margin:0 20px 0;">🏛 Ministry Accountability, Who Was in Charge &amp; What They Did</div>
-<div class="ctable-outer" style="margin:4px 20px 12px;">
-<table class="ctable">
-<thead><tr>
-  <th style="min-width:160px">Minister of Education</th>
-  <th style="min-width:90px">Tenure</th>
-  <th style="min-width:180px">Major Leaks During Tenure</th>
-  <th style="min-width:200px">Action Taken</th>
-  <th style="min-width:120px">Resigned / Sacked?</th>
-</tr></thead>
-<tbody>
-<tr>
-  <td><b>Dharmendra Pradhan</b><br><small style="color:var(--muted)">BJP · Rajya Sabha, Odisha</small></td>
-  <td style="font-size:11px;">Jul 2021, 25 Jul 2026</td>
-  <td style="font-size:11px;">NEET 2021, 2024, 2026 · UGC-NET 2024 · CBSE leaks 2022, 2023, 2024 · UP Constable · BPSC</td>
-  <td style="font-size:11px;line-height:1.5;">Defended NTA in Parliament (May 2024). Announced NTA restructuring (Jul 2024) after SC pressure. Refused full NEET 2024 cancellation. Passed Public Examinations Act 2024, <b>zero convictions under it as of Jun 2026.</b></td>
-  <td><span class="st st-bailed">Yes, resigned 25 Jul 2026 after NEET-UG 2026 leak protests</span></td>
-</tr>
-<tr style="border-left:3px solid var(--accent)">
-  <td><b>Pralhad Joshi</b><br><small style="color:var(--muted)">BJP · Dharwad MP, Karnataka</small></td>
-  <td style="font-size:11px;">26 Jul 2026, Present (additional charge)</td>
-  <td style="font-size:11px;">None reported yet</td>
-  <td style="font-size:11px;line-height:1.5;">Took charge the day after Pradhan resigned; also holds Consumer Affairs, Food &amp; Public Distribution and New &amp; Renewable Energy. Chaired a first review of the ministry on 26 Jul 2026. No full-time Education Minister named as of 26 Sept 2026.</td>
-  <td><span class="st st-ongoing">Serving</span></td>
-</tr>
-<tr style="background:#faf6f0">
-  <td><b>Ramesh Pokhriyal 'Nishank'</b><br><small style="color:var(--muted)">BJP · Haridwar MP, Uttarakhand</small></td>
-  <td style="font-size:11px;">Jul 2019, Jul 2021</td>
-  <td style="font-size:11px;">NEET/JEE COVID postponements · Early state exam leaks</td>
-  <td style="font-size:11px;">No accountability action on leaks. Resigned Jul 2021 citing health.</td>
-  <td><span class="st st-bailed">Resigned (health)</span></td>
-</tr>
-</tbody>
-</table>
-</div>
-
-<div class="sbox" style="margin:0 20px 16px;">
-  <b>Why It Keeps Happening:</b> 80% of leaks originate at printing press or transport handoff. Coaching mafia pays ₹5 to 32L per student and directly recruits NTA/printing press insiders. CBSE leaks are routinely denied or minimised, rarely trigger re-exams. The <b>Public Examinations (Prevention of Unfair Means) Act 2024</b> prescribes 3 to 10 yr jail &amp; ₹1 Cr fine, but <b style="color:var(--red);">zero senior convictions as of Jun 2026.</b>
-  <div style="margin-top:6px;font-family:'Source Sans 3',sans-serif;font-size:10px;color:var(--muted);">Sources: SC orders · CBI press releases · NTA circulars · MoE Parliament statements · The Hindu · Indian Express · Bar &amp; Bench · Careers360 · PTI</div>
-</div>
-
 
 </div>
 <!-- /pane-bench -->
@@ -3549,7 +2958,7 @@ Democracy's press freedom rests on one axiom: the government and the press are a
 
 
 <footer>
- <nav aria-label="Topic pages" style="line-height:2.6;margin-bottom:10px"><a href="/corruption-cases/">Latest corruption cases</a> &nbsp;·&nbsp; <a href="/politicians-corruption-cases/">Politicians’ corruption cases</a> &nbsp;·&nbsp; <a href="/rti-activists-killed/">RTI activists killed</a> &nbsp;·&nbsp; <a href="/whistleblowers-india/">Whistleblowers</a> &nbsp;·&nbsp; <a href="/gyanesh-kumar-supreme-court-case/">Gyanesh Kumar case</a> &nbsp;·&nbsp; <a href="/adani-contracts/">Adani contracts by state</a> &nbsp;·&nbsp; <a href="/about/">About IndiaWatch</a></nav>
+ <nav aria-label="Topic pages" style="line-height:2.6;margin-bottom:10px"><a href="/corruption-cases/">Latest corruption cases</a> &nbsp;·&nbsp; <a href="/politicians-corruption-cases/">Politicians’ corruption cases</a> &nbsp;·&nbsp; <a href="/rti-activists-killed/">RTI activists killed</a> &nbsp;·&nbsp; <a href="/whistleblowers-india/">Whistleblowers</a> &nbsp;·&nbsp; <a href="/gyanesh-kumar-supreme-court-case/">Gyanesh Kumar case</a> &nbsp;·&nbsp; <a href="/adani-contracts/">Adani contracts by state</a> &nbsp;·&nbsp; <a href="/exam-paper-leaks-india/">Exam paper leaks</a> &nbsp;·&nbsp; <a href="/political-party-income-india/">Party income</a> &nbsp;·&nbsp; <a href="/state-debt-india/">State debt</a> &nbsp;·&nbsp; <a href="/about/">About IndiaWatch</a></nav>
  &copy; 2026 IndiaWatch &nbsp;·&nbsp; Truth &nbsp;·&nbsp; Accountability &nbsp;·&nbsp; Transparency &nbsp;·&nbsp;
  Sources: <a href="https://www.livelaw.in" target="_blank">LiveLaw</a> &nbsp;·&nbsp;
  <a href="https://indiankanoon.org" target="_blank">IndianKanoon</a> &nbsp;·&nbsp;
@@ -3653,10 +3062,11 @@ document.getElementById('dt').textContent=now.toLocaleDateString('en-IN',{weekda
 
 
 
-const IW_TABS=['adani','corruption','ec','rights','tax','freebies','more'];
+const IW_TABS=['adani','corruption','exams','parties','ec','rights','tax','freebies','more'];
 let iwCurTab='adani';
 const iwTabScroll={};
 function iwAdani(){ if(window._adaniJs) return; window._adaniJs=1; const s=document.createElement('script'); s.src='/assets/adani.js?v='+(document.getElementById('adani-viz')?.dataset.v||1); document.head.appendChild(s); }
+function iwVizLoad(){ if(!document.querySelector('.pane.on .iwv')) return; if(window.iwViz) return window.iwViz(); if(window._vizJs) return; window._vizJs=1; const s=document.createElement('script'); s.src='/assets/viz.js?v='+document.querySelector('.iwv').dataset.v; document.head.appendChild(s); }
 function iwPaneTop(){
   // document Y of the tab content, minus the sticky top nav on desktop
   const first=document.querySelector('.pane.on')||document.querySelector('.pane');
@@ -3698,8 +3108,9 @@ function sw(name,btn,opts){
   }
 
   if(RSS_FEEDS[name]) loadTabNews(name);
-  if(name==='tax'){ drawTaxTab(); }
+  if(name==='tax' && window.drawTaxTab){ drawTaxTab(); }
   if(name==='adani') iwAdani();
+  iwVizLoad();
   if(window.iwAddReadMore) setTimeout(window.iwAddReadMore, 200);
   if(window.iwEnhanceTables) setTimeout(window.iwEnhanceTables, 120);
   // page height changed with the tab: let scroll-progress and the nav underline re-measure
@@ -4224,10 +3635,11 @@ const SEARCH_INDEX=[
   {label:'🔴 Election Watch — CEC Gyanesh Kumar profile & controversy',tab:'ec',keywords:'election commission ECI CEC chief election commissioner gyanesh kumar SIR vote chori voter roll deletion sandhu joshi dissent section 16 immunity removal democracy'},
   {label:'🧾 Tax Terrorism — who pays India\'s income tax',tab:'tax',keywords:'tax terrorism taxpayers ITR filers zero tax liability income tax collection burden middle class salaried 3.5 times'},
   {label:'📈 Adani: contracts, wealth and states',tab:'adani',keywords:'gautam adani net worth wealth map state rahul gandhi land government contract tender Adani L&T Tata NHAI airport port defence railway infrastructure who won'},
-  {label:'🎁 State Freebie Tracker',tab:'freebies',keywords:'freebie state welfare scheme budget Tamil Nadu Karnataka'},
+  {label:'🎈 State debt and welfare schemes',tab:'freebies',keywords:'state debt loan borrowing RBI freebie welfare scheme budget Punjab Tamil Nadu Karnataka'},
   {label:'🏛 Bench Watch — SC Judges & Verdicts',tab:'more',keywords:'supreme court judge verdict elevation RAT retirement appointment CJI'},
   {label:'📺 Media Watch — DAVP Ownership',tab:'more',keywords:'media NDTV Republic Wire DAVP government advertising press freedom ED'},
-  {label:'📋 Exam Leak Tracker',tab:'more',keywords:'exam paper leak NEET NTA UGC-NET latest breaking'},
+  {label:'📝 Exam leaks: 18 cancelled exams',tab:'exams',keywords:'exam paper leak NEET NTA UGC-NET UPTET BPSC police constable cancelled students'},
+  {label:'💰 Party money: BJP and Congress income',tab:'parties',keywords:'electoral bonds donation political party income BJP Congress ADR funding'},
   {label:'⛽ Ethanol E20',tab:'more',keywords:'ethanol E20 petrol blending mileage'},
   {label:'✊ Right to Dissent',tab:'rights',keywords:'jantar mantar hunger strike protest wangchuk ladakh'},
   {label:'⚖ Justice Watch',tab:'rights',keywords:'justice court judgement SC HC FIR arrest bail'},
@@ -4312,7 +3724,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='?'){spanel?.classList.toggle('open');}
   if(e.key==='Home'){window.scrollTo({top:0,behavior:'smooth'});}
 
-  const tabs=['adani','corruption','ec','rights','tax','freebies','more'];
+  const tabs=['adani','corruption','exams','parties','ec','rights','tax','freebies','more'];
   const idx=parseInt(e.key)-1;
   if(idx>=0 && idx<tabs.length){
     const tab=tabs[idx];
@@ -4597,6 +4009,7 @@ window.addEventListener('load', attachXShareButtons);
   }
   fromHash();
   if (document.getElementById('pane-adani').classList.contains('on')) iwAdani();
+  iwVizLoad();
   window.addEventListener('hashchange', fromHash);
 
   /* Arrow keys move between tabs when the tab strip has focus */
@@ -4663,37 +4076,8 @@ function drawTaxTab(){
     const x = parseFloat(el.dataset.x)||0;
     requestAnimationFrame(()=>{ el.style.width = (x/MAX*100).toFixed(1)+'%'; });
   });
-  const run = ()=>{
-    const cv = document.getElementById('tt-chart');
-    if (!cv || typeof Chart === 'undefined') return;
-    const css = getComputedStyle(document.documentElement);
-    const accent = (css.getPropertyValue('--accent')||'#95483f').trim();
-    const muted  = (css.getPropertyValue('--muted')||'#78716c').trim();
-    const ink    = (css.getPropertyValue('--ink')||'#1c1917').trim();
-    new Chart(cv, {
-      data: {
-        labels: ['2019-20','2020-21','2021-22','2022-23','2023-24','2024-25'],
-        datasets: [
-          { type:'bar', label:'Net income tax collected (₹ lakh crore)', data:[4.93,4.88,6.97,8.33,10.45,12.35],
-            backgroundColor: accent, borderRadius:2, yAxisID:'y', order:2 },
-          { type:'line', label:'Filers who owed tax (crore)', data:[3.6,1.9,1.9,2.2,2.6,2.8],
-            borderColor:'#d4a24a', backgroundColor:'#d4a24a', borderWidth:3, pointRadius:5, tension:0.2, yAxisID:'y1', order:1 }
-        ]
-      },
-      options: {
-        responsive:true, maintainAspectRatio:false,
-        interaction:{mode:'index',intersect:false},
-        plugins:{ legend:{labels:{color:ink,font:{family:"'Source Sans 3',sans-serif",size:12}}} },
-        scales:{
-          x:{ticks:{color:muted},grid:{display:false}},
-          y:{position:'left',beginAtZero:true,ticks:{color:muted},title:{display:true,text:'₹ lakh crore',color:muted}},
-          y1:{position:'right',beginAtZero:true,max:5,ticks:{color:muted},grid:{drawOnChartArea:false},title:{display:true,text:'crore people',color:muted}}
-        }
-      }
-    });
-  };
-  if (window.waitForChart) window.waitForChart(run); else run();
 }
+if(document.getElementById('pane-tax').classList.contains('on')) drawTaxTab();
 </script>
 
 
@@ -4704,9 +4088,7 @@ function drawTaxTab(){
   var JUMP={
     corruption:[['Latest cases','Latest Cases'],['Big names','Big Names'],['RTI activists','RTI Activists'],['The rules','The Rules'],['News','Latest Corruption News']],
     ec:[['Profile','Profile'],['The law','The Law That'],['Timeline','Under His Watch'],['Both sides','Did He Return'],['The debate','Why "Democracy"']],
-    tax:[['The gap','The Gap'],['Year by year','Year by Year'],['Why','So How Did'],["Govt's side","Government's Side"]],
-    freebies:[['By state','State Freebie'],['By party','Party-wise'],['News','Live State Budget']],
-    more:[['Judges','JUDGES ACCOUNT'],['Bench','Bench Watch'],['Retirement jobs','RAT Tracker'],['Media','Media Watch'],['Ethanol','Ethanol E20'],['Exam leaks','Exam Leaks'],['News','Live Judiciary']]
+    more:[['Judges','JUDGES ACCOUNT'],['Bench','Bench Watch'],['Retirement jobs','RAT Tracker'],['Media','Media Watch'],['Ethanol','Ethanol E20'],['News','Live Judiciary']]
   };
   Object.keys(JUMP).forEach(function(k){
     var pane=document.getElementById('pane-'+k); if(!pane) return;
