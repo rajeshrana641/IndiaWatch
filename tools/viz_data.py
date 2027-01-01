@@ -42,8 +42,9 @@ for s in STATES:
 MONEY={'2014-15':(970.43,0,593.31,0),'2015-16':(570.86,0,261.56,0),'2016-17':(1034.27,0,225.36,0),'2017-18':(1027.34,210.0,199.15,5.0),
 '2018-19':(2410.08,1450.89,918.03,383.26),'2019-20':(3623.28,2555.0,682.21,317.86),'2020-21':(752.34,22.39,285.77,10.08),'2021-22':(1917.12,1033.70,541.28,236.10),
 '2022-23':(2360.84,1294.15,452.38,171.02),'2023-24':(4340.47,1685.63,1225.12,828.36),'2024-25':(6769.15,0,918.29,0)}
-# 100 income tax filers: (year, of 100 filers how many owed tax, bill per payer Rs lakh, net collection Rs lakh crore)
-TAX=[('2019-20',55,1.4,4.93),('2020-21',28,2.6,4.88),('2021-22',27,3.7,6.97),('2022-23',30,3.7,8.33),('2023-24',32,4.0,10.45),('2024-25',33,4.4,12.35)]
+# 100 income tax filers: (year, of 100 filers how many owed tax, net non-corporate tax Rs lakh crore).
+# No average bill per payer: collections include firms, HUFs, STT and TDS from people who never file, so dividing the two misleads.
+TAX=[('2019-20',55,4.93),('2020-21',28,4.88),('2021-22',27,6.97),('2022-23',30,8.33),('2023-24',32,10.45),('2024-25',33,12.35)]
 # Exams cancelled or scrapped after a leak or rigging. (year, exam, where, lakh candidates, what happened, [(source,url)])
 c='https://news.careers360.com/'
 EXAMS=[
@@ -66,6 +67,12 @@ EXAMS=[
 (2026,'NEET-UG, medical entrance','All India',22,'Held on 3 May and cancelled on 12 May. The CBI is investigating. It was held again on 21 June.',[('The Tribune','https://tribuneindia.com/news/india/from-paper-leaks-to-policy-tweaks-education-sector-sees-testing-year'),('Oneindia','https://www.oneindia.com/india/neet-ug-2026-row-what-are-the-major-entrance-and-recruitment-exams-cancelled-over-paper-leaks-in-th-8085043.html')]),
 (2026,'Teacher Eligibility Test (TET)','Maharashtra',4,'Cancelled the day before, after a police raid in Bhiwandi found the paper being offered for about ₹1.5 crore.',[('Ommcom News, IANS','https://ommcomnews.com/india-news/more-will-be-arrested-soon-police-on-tet-exam-paper-leak-in-maharashtra/'),('Sakshi Education','https://education.sakshi.com/en/eligibility-tests/education-news/tet-2026-exam-cancelled-after-paper-leak-check-latest-update-196248')]),
 ]
+# what happened to each exam: most were leaks, but not all. Keyed by (year, exam, place).
+KIND={(2021,'Police Sub-Inspector','Rajasthan'):'Leak and rigging, scrapped by court',(2021,'Police Sub-Inspector','Karnataka'):'Rigging',(2022,'Police Sub-Inspector','Jammu and Kashmir'):'Irregularities alleged',(2023,'Police Constable','Bihar'):'Leak and cheating',(2024,'Review Officer (UPPSC RO/ARO)','Uttar Pradesh'):'Leak reported'}
+kind=lambda e:KIND.get(e[:3],'Paper leak')
+assert all(any(e[:3]==k for e in EXAMS) for k in KIND)
+# All six national parties, 2024-25, Rs crore: (income, expenditure). ADR from audited accounts.
+NATIONAL={'BJP':(6769.15,3774.58),'Congress':(918.29,1111.95),'CPI(M)':(172.60,173.86),'BSP':(58.59,106.30),'AAP':(39.28,36.46),'NPP':(2.19,1.19)}
 EX_TOTAL=round(sum(e[3] for e in EXAMS),2)
 
 # Protest detentions since October 2026: (date, place, banner, lowest count reported, highest count reported, what happened, [(source,url)])
@@ -112,8 +119,8 @@ VOTERS=[
 ['Madhya Pradesh','mp',574.06,531.32,539.81,'21 Feb 2026',[('Republic','https://www.republicworld.com/india/election-commission-releases-sir-snapshot-for-9-states-and-union-territories-shows-net-decline-in-electors'),_DH],''],
 ['Chhattisgarh','ct',212.31,184.96,187.31,'21 Feb 2026',[('News On AIR','https://www.newsonair.gov.in/election-commission-publishes-chhattisgarhs-final-electoral-roll'),_BS],''],
 ['Kerala','kl',278.51,254.42,269.54,'21 Feb 2026',[_BS,_DH],''],
-['Tamil Nadu','tn',641.15,543.77,567,'23 Feb 2026',[_BS,('News On AIR','https://www.newsonair.gov.in/tamil-nadu-draft-electoral-roll-released-after-sir')],''],
-['West Bengal','wb',766.4,708.2,677.4,'28 Feb 2026, then hearings',[_BS,_DH],'Here the list shrank again after the draft, as disputed names went to hearings.'],
+['Tamil Nadu','tn',641.15,543.77,567.07,'23 Feb 2026',[('News On AIR, final roll','https://www.newsonair.gov.in/eci-publishes-final-electoral-rolls-for-state-of-tamil-nadu'),('News On AIR','https://www.newsonair.gov.in/tamil-nadu-draft-electoral-roll-released-after-sir')],''],
+['West Bengal','wb',766.38,708.17,677.4,'after hearings',[('ANI on the February list','https://www.aninews.in/news/national/general-news/west-bengal-sir-eci-releases-final-electoral-rolls-over-58-lakh-names-deleted20260228184105/'),_BS,_DH],'The list published on 28 February had 7.04 crore names, but about 60 lakh of them were still being decided by judicial officers. The figure used here is the later one, after those hearings.'],
 ['Uttar Pradesh','up',1544,1255.56,1339.85,'10 Apr 2026',[('News On AIR','https://www.newsonair.gov.in/uttar-pradesh-electorate-grows-by-over-84-lakh-after-completion-of-sir-exercise'),('ThePrint','https://theprint.in/india/final-uttar-pradesh-sir-numbers-are-out-2-04-crore-names-deleted-over-13-of-voters/2901554')],''],
 ['Odisha','or',334,313.87,316.33,'21 Sep 2026',[('Odisha Bytes','https://odishabytes.com/sir-odisha-final-electoral-roll-with-3-16-crore-voters-published/'),('Deccan Chronicle','https://www.deccanchronicle.com/nation/odisha-final-electoral-roll-records-316-crore-electors-after-sir-1989495')],''],
 ['Uttarakhand','ut',79.61,71.34,71.59,'3 Oct 2026',[('ETV Bharat','https://www.etvbharat.com/en/bharat/uttarakhand-sir-campaign-adds-129-872-new-electors-removes-104-708-enn26100302873'),('The Hill Story','https://thehillstory.in/story/uttarakhand-sir-final-electoral-roll-2026')],''],

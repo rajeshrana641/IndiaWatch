@@ -39,7 +39,7 @@ exams(root){
   const X=D.exams,N=X.length,U=.5,small=root.clientWidth<600,cum=[0];X.forEach(e=>cum.push(cum[cum.length-1]+e[3]));
   const total=Math.round(cum[N]/U),own=[];for(let i=0;i<total;i++){const m=(i+.5)*U;let j=0;while(j<N-1&&cum[j+1]<m)j++;own.push(j)}
   const first=X.map((e,j)=>own.indexOf(j)),cnt=X.map((e,j)=>own.filter(o=>o===j).length);
-  root.innerHTML=`<div class="top"><div class="yr"></div><div class="n"><b></b><span>candidates hit so far</span></div><div class="n"><b></b><span>exams cancelled</span></div></div><div class="stage"><div class="sheet"><svg role="img"></svg><div class="stamp"><b>CANCELLED</b><span></span></div></div></div><div class="lg"><span><i style="background:var(--a)"></i>This exam</span><span><i style="background:var(--dk)"></i>Earlier exams</span><span>One bubble is 50,000 candidates. Tap any filled bubble.</span></div><div class="card" aria-live="polite"></div>`;
+  root.innerHTML=`<div class="top"><div class="yr"></div><div class="n"><b></b><span>candidate entries so far</span></div><div class="n"><b></b><span>exams cancelled</span></div></div><div class="stage"><div class="sheet"><svg role="img"></svg><div class="stamp"><b>CANCELLED</b><span></span></div></div></div><div class="lg"><span><i style="background:var(--a)"></i>This exam</span><span><i style="background:var(--dk)"></i>Earlier exams</span><span>One bubble is 50,000 candidates. Tap any filled bubble.</span></div><div class="card" aria-live="polite"></div>`;
   const cols=small?3:6,rows=Math.ceil(total/4/cols),cw=small?142:150,rh=small?25:27,W=cols*cw,H=rows*rh+6,svg=root.querySelector('svg'),R=small?9:9.5;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('aria-label',`Answer sheet with ${total} filled bubbles, each standing for 50,000 candidates`);
   const bub=[];for(let i=0;i<total;i++){const q=Math.floor(i/4),x=(Math.floor(q/rows))*cw,y=(q%rows)*rh+rh/2+3;if(i%4===0){const l=E('text',{class:'tm',x:x+27,y:y+5,'text-anchor':'end',style:'font-size:14px'},svg);l.textContent=q+1}
     const cx=x+44+(i%4)*(R*2+5);const g=E('circle',{cx,cy:y,r:R,fill:'none',stroke:'var(--g)','stroke-width':1.3},svg),f=E('circle',{cx,cy:y,r:0,class:'bn'},svg);f.onclick=()=>{root.go(own[i]+1)};bub.push(f)}
@@ -93,21 +93,21 @@ money(root){
     if(shown!==j){shown=j;const m=M[j];card.innerHTML=`<h3>${Y[j]}</h3><p><b>BJP ${cr(m[0])}</b>${m[1]?`, of which ${cr(m[1])} came from electoral bonds`:''}.</p><p><b>Congress ${cr(m[2])}</b>${m[3]?`, of which ${cr(m[3])} came from electoral bonds`:''}.</p>`}
   });
 },
-/* 4. income tax: 100 filers walk between two sides; payers carry the bill */
+/* 4. income tax: 100 filers walk between two sides; no bill per person is shown */
 tax(root){
   const X=D.tax,N=X.length-1,small=root.clientWidth<600,W=small?430:940,H=small?690:500;
-  root.innerHTML=`<div class="top"><div class="yr w"></div><div class="n"><b></b><span>filers owe tax</span></div><div class="n"><b></b><span>average bill per payer</span></div><div class="n"><b></b><span>income tax collected</span></div></div><div class="stage"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Of every 100 people filing returns, 55 owed tax in 2019-20 and about 33 in 2024-25, while the average bill per payer rose from ₹1.4 lakh to ₹4.4 lakh."></svg></div><div class="lg"><span><i style="background:var(--g)"></i>Files a return, owes nothing</span><span><i style="background:var(--a)"></i>Owes tax</span><span><i style="background:var(--gold)"></i>The bill each payer carries</span></div>`;
+  root.innerHTML=`<div class="top"><div class="yr w"></div><div class="n"><b></b><span>filers owe tax</span></div><div class="n"><b></b><span>net non-corporate tax collected</span></div></div><div class="stage"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Of every 100 people filing returns, 55 owed tax in 2019-20 and about 33 in 2024-25."></svg></div><div class="lg"><span><i style="background:var(--g)"></i>Files a return, owes nothing</span><span><i style="background:var(--a)"></i>Owes tax</span></div>`;
   const svg=root.querySelector('svg'),C=10,rw=small?39:52,cw=small?41:42;
   const zN=small?[10,34]:[14,44],zP=small?[10,34+8*39+44]:[W-14-C*cw,44];
   const box=(z,r)=>E('rect',{x:z[0]-8,y:z[1]-6,width:C*cw+16,height:r*rw+12,rx:12,fill:'var(--paper)',stroke:'var(--l)'},svg);box(zN,8);box(zP,small?6:8);
   const lab=(z)=>E('text',{class:'tx',x:z[0],y:z[1]-14,style:'font-size:17px'},svg),lN=lab(zN),lP=lab(zP);
-  const pp=[];for(let i=0;i<100;i++){const g=E('g',{},svg),k=E('g',{},g);const h=E('circle',{cy:-13,r:5.4},k),b=E('path',{d:'M-7 12v-10a7 7 0 0 1 14 0v10z'},k),s=E('g',{},g),sc=E('path',{d:'M-3 -9h6l-1.500 3a8 8 0 1 1 -3 0z',fill:'var(--gold)',stroke:'var(--gold2)','stroke-width':1},s);pp.push({g,k,s,f:[h,b]})}
+  const pp=[];for(let i=0;i<100;i++){const g=E('g',{},svg),k=E('g',{},g);const h=E('circle',{cy:-13,r:5.4},k),b=E('path',{d:'M-7 12v-10a7 7 0 0 1 14 0v10z'},k);pp.push({g,k,f:[h,b]})}
   const slot=(i,pay)=>{const n=pay?i:99-i,z=pay?zP:zN;return[z[0]+cw/2+(n%C)*cw,z[1]+rw/2+Math.floor(n/C)*rw+2]};
-  const [b1,b2,b3]=root.querySelectorAll('.n b'),yr=root.querySelector('.yr');
-  rig(root,N,t=>X[Math.round(t)][0],()=>2600,t=>{const a=Math.min(N-1,Math.floor(t)),f=t-a,A=X[a],B=X[a+1],y=X[Math.round(t)];yr.textContent=y[0];const bill=lerp(A[2],B[2],f),kk=Math.sqrt(bill/4.4)*1.2;let np=0;
+  const [b1,b3]=root.querySelectorAll('.n b'),yr=root.querySelector('.yr');
+  rig(root,N,t=>X[Math.round(t)][0],()=>2600,t=>{const a=Math.min(N-1,Math.floor(t)),f=t-a,A=X[a],B=X[a+1],y=X[Math.round(t)];yr.textContent=y[0];const _=0;let np=0;
     for(let i=0;i<100;i++){const p0=i<A[1],p1=i<B[1];let q=p0?1:0,mv=0;if(p0!==p1){const lo=Math.min(A[1],B[1]),d=Math.abs(A[1]-B[1]),w=((p0?(A[1]-1-i):(i-lo))/d)*.55;const e=cl((f-w)/.42,0,1);mv=e>0&&e<1;q=p0?1-ease(e):ease(e)}if(q>.5)np++;
-      const s0=slot(i,false),s1=slot(i,true),X0=lerp(s0[0],s1[0],q),Y0=lerp(s0[1],s1[1],q)-(mv?Math.abs(Math.sin(f*40+i))*5:0),o=pp[i],pay=q>.5;o.g.setAttribute('transform',`translate(${X0.toFixed(1)} ${Y0.toFixed(1)})`);o.f.forEach(e=>e.setAttribute('fill',pay?'var(--a)':'var(--g)'));o.s.setAttribute('transform',`translate(${small?11:12} 4) scale(${pay?kk.toFixed(2):0})`)}
-    b1.textContent=np+' of 100';b2.textContent='₹'+bill.toFixed(1)+' lakh';b3.textContent='₹'+lerp(A[3],B[3],f).toFixed(2)+' lakh crore';lN.textContent=`Owe nothing: ${100-np}`;lP.textContent=`Owe tax: ${np}`});
+      const s0=slot(i,false),s1=slot(i,true),X0=lerp(s0[0],s1[0],q),Y0=lerp(s0[1],s1[1],q)-(mv?Math.abs(Math.sin(f*40+i))*5:0),o=pp[i],pay=q>.5;o.g.setAttribute('transform',`translate(${X0.toFixed(1)} ${Y0.toFixed(1)})`);o.f.forEach(e=>e.setAttribute('fill',pay?'var(--a)':'var(--g)'));}
+    b1.textContent=np+' of 100';b3.textContent='₹'+lerp(A[2],B[2],f).toFixed(2)+' lakh crore';lN.textContent=`Owe nothing: ${100-np}`;lP.textContent=`Owe tax: ${np}`});
 },
 /* 5. protests: people walk up with a banner, meet the barricade and end up on the detained side */
 protest(root){
