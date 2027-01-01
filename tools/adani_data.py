@@ -34,8 +34,6 @@ A=[
 (2026,'ap','Vizag power lines',8500,'Centre','bjp','TDP-led government that includes the BJP.',[('Business Today','https://www.businesstoday.in/markets/stocks/story/adani-energy-wins-rs-8500-crore-andhra-pradesh-order-stock-reacts-545068-2026-07-24')]),
 (2026,'mh','Satara power lines',4700,'Competitive bid','bjp','',[('FACT','https://www.fact.net.in/business/adani-energy-wins-rs-4700-crore-maharashtra-transmission-project')]),
 ]
-# Forbes India Rich List, US$ billion, published each autumn
-WEALTH={2014:7.1,2015:7.0,2016:6.3,2017:11,2018:11.9,2019:15.7,2020:25.2,2021:74.8,2022:150,2023:68,2024:116,2025:92,2026:112.7}
 Y=range(2014,2027)
 def yrs(*r):
     o=set()

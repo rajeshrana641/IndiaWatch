@@ -33,12 +33,11 @@ const ids=[...new Set(D.a.map(a=>a[1]))];
 const cum={};ids.forEach(i=>{cum[i]=[];for(let y=Y0,s=0;y<=Y1;y++){D.a.forEach(a=>{if(a[1]===i&&a[0]===y)s+=a[3]});cum[i].push(s)}});
 const grp={};['bjp','other','in'].forEach(g=>{grp[g]=[];for(let y=Y0,s=0;y<=Y1;y++){D.a.forEach(a=>{if(a[5]===g&&a[0]===y)s+=a[3]});grp[g].push(s)}});
 const at=(arr,t)=>{const x=t-Y0,i=Math.min(Math.floor(x),Y1-Y0-1),f=x-i;return arr[i]+(arr[i+1]-arr[i])*f};
-root.innerHTML=`<div class="av-top"><div class="av-yr" id="av-y" aria-live="off"></div><div class="av-n"><b id="av-t"></b><span>published value of projects counted so far</span></div><div class="av-n"><b id="av-c"></b><span>projects</span></div><div class="av-n"><b id="av-w"></b><span>Forbes wealth estimate that year. Recent ones include family</span></div></div>
+root.innerHTML=`<div class="av-top"><div class="av-yr" id="av-y" aria-live="off"></div><div class="av-n"><b id="av-t"></b><span>published value of projects counted so far</span></div><div class="av-n"><b id="av-c"></b><span>projects</span></div></div>
 <div class="av-ctl"><button type="button" class="av-play" id="av-p">▶ Play</button><div class="av-sl"><input id="av-s" type="range" min="${Y0}" max="${Y1}" step="1" value="${Y0}" aria-label="Year"><div class="av-tk" aria-hidden="true"><span>2014</span><span>2017</span><span>2020</span><span>2023</span><span>2026</span></div></div></div>
 <div class="av-grid"><div><svg id="av-m" viewBox="0 0 630 696" role="group" aria-label="Map of India. Circle size shows the value of awards in each state."></svg><div class="av-lg"><span><i style="background:var(--av-saf)"></i>BJP or its alliance governs</span><span><i style="background:var(--av-land)"></i>Other parties govern</span><span><i style="background:var(--av-cen)"></i>Central rule</span><span><i style="background:var(--av-c);border-radius:50%"></i>Bigger circle, bigger value</span></div><p style="font-size:14px;color:var(--av-mut);margin:4px 0 0">25k means ₹25,000 crore. Tap a state to see its awards.</p></div>
 <div><h3>State by state</h3><div class="av-rows" id="av-r"></div><div class="av-box"><h3>Who governed the state when it was awarded</h3><div class="av-stk" id="av-k" role="img"></div><div class="av-lg" id="av-kl"></div></div></div></div>
-<div class="av-box av-det" id="av-d" aria-live="polite"></div>
-<div class="av-box"><h3>Gautam Adani’s wealth, US$ billion</h3><svg id="av-l" viewBox="0 0 ${small?430:900} 300" role="img" aria-label="Wealth by year: ${Object.entries(D.w).map(e=>e[0]+' $'+e[1]+' billion').join(', ')}"></svg></div>`;
+<div class="av-box av-det" id="av-d" aria-live="polite"></div>`;
 const $=i=>document.getElementById(i),E=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
 const m=$('av-m'),land={},bub={};
 for(const i in M){const e=E('path',{d:M[i].d,class:'st',tabindex:cum[i]?0:-1,role:'button','aria-label':M[i].n},m);E('title',{},e).textContent=M[i].n;e.onclick=()=>pick(i);e.onkeydown=v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();pick(i)}};land[i]=e}
@@ -47,17 +46,11 @@ const off={mp:[-4,2],gj:[-4,-4],mh:[-8,-4],br:[4,2],as:[10,6],up:[0,2],ut:[2,0],
 const rows={};ids.forEach(i=>{const r=document.createElement('button');r.type='button';r.className='av-row';r.innerHTML=`<span>${nm(i)}</span><div class="av-bar"></div><span></span>`;r.onclick=()=>pick(i);$('av-r').appendChild(r);rows[i]=r});
 $('av-r').style.height=ids.length*32+'px';
 const mx=Math.max(...ids.map(i=>cum[i][12]));
-const l=$('av-l'),R=small?395:850,X=y=>50+(y-Y0)*((R-50)/(Y1-Y0)),Yv=v=>255-v*1.45;
-[0,50,100,150].forEach(v=>{E('line',{class:'wg',x1:50,x2:R,y1:Yv(v),y2:Yv(v)},l);E('text',{class:'ax',x:42,y:Yv(v)+5,'text-anchor':'end'},l).textContent=v});
-for(let y=Y0;y<=Y1;y+=small?4:2)E('text',{class:'ax',x:X(y),y:284,'text-anchor':'middle'},l).textContent=y;
-const wl=E('path',{class:'wl'},l),wd=E('circle',{r:7,fill:'var(--av-c)',stroke:'var(--av-card)','stroke-width':2},l),wt=E('text',{class:'bl','font-size':18},l);wt.style.fontSize='20px';
-const W=[];for(let y=Y0;y<=Y1;y++)W.push(D.w[y]);
 let t=Y0,sel=null,yr=0,run=0,last=0;
 function draw(){const y=Math.ceil(t-1e-6),whole=Math.abs(t-Math.round(t))<1e-6;
- $('av-y').textContent=y;let tot=0;ids.forEach(i=>tot+=at(cum[i],t));$('av-t').textContent=cr(tot);$('av-c').textContent=D.a.filter(a=>a[0]<=y).length;$('av-w').textContent='$'+W[y-Y0]+' bn';
+ $('av-y').textContent=y;let tot=0;ids.forEach(i=>tot+=at(cum[i],t));$('av-t').textContent=cr(tot);$('av-c').textContent=D.a.filter(a=>a[0]<=y).length;
  ids.forEach(i=>{const v=at(cum[i],t),r=v>0?Math.max(4,Math.sqrt(v)*.19):0,b=bub[i];b.c.setAttribute('r',r);b.t.textContent=r>(small?25:21)?(v>=1e5?(v/1e5).toFixed(1)+'L':Math.round(v/1000)+'k'):'';b.l.setAttribute('y',r+(small?19:15));b.l.style.display=r>(small?17:13)?'':'none'});
  const o=[...ids].sort((a,b)=>at(cum[b],t)-at(cum[a],t)||cum[b][12]-cum[a][12]);o.forEach((i,n)=>{const v=at(cum[i],t),r=rows[i];r.style.transform=`translateY(${n*32}px)`;r.style.opacity=v>0?1:.0;r.style.pointerEvents=v>0?'':'none';r.tabIndex=v>0?0:-1;r.children[1].style.width=v/mx*100+'%';r.children[2].textContent=v>0?'₹'+sh(v):''});
- let p='';const n=t-Y0;for(let k=0;k<=Math.floor(n+1e-6);k++)p+=(k?'L':'M')+X(Y0+k)+' '+Yv(W[k]);const wv=at(W,t);if(n%1>1e-6)p+='L'+X(t)+' '+Yv(wv);wl.setAttribute('d',p);wd.setAttribute('cx',X(t));wd.setAttribute('cy',Yv(wv));wt.setAttribute('x',Math.min(X(t),R-28));wt.setAttribute('y',Yv(wv)-15);wt.textContent='$'+(whole?W[y-Y0]:wv.toFixed(0))+' bn';
  const G=['bjp','other','in'].map(g=>at(grp[g],t)),S=G[0]+G[1]+G[2];$('av-k').innerHTML=G.map((v,k)=>v>0?`<div style="flex:${v};background:var(--av-${['bjp','oth','all'][k]})"></div>`:'').join('');
  if(y!==yr){yr=y;for(const i in M){const s=(D.b[i]||[]).includes(y),c=(D.c[i]||[]).includes(y);land[i].style.fill=c?'var(--av-cen)':s?'var(--av-saf)':'var(--av-land)'}$('av-s').value=y;$('av-s').setAttribute('aria-valuetext',y+', '+cr(tot));detail()}
  $('av-kl').innerHTML=['BJP or its alliance','Other parties','Spread over several states'].map((n,k)=>`<span><i style="background:var(--av-${['bjp','oth','all'][k]})"></i>${n}: ${S?Math.round(G[k]/S*100):0}%</span>`).join('');$('av-k').setAttribute('aria-label',$('av-kl').textContent)}
