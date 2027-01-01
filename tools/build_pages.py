@@ -260,6 +260,19 @@ ABOUT=dict(slug='about',crumb='About IndiaWatch',type='AboutPage',
 <section><h2>Other sites with similar names</h2><p>IndiaWatch.net is not connected with other websites or companies that use the name India Watch.</p></section>''',faq=[])
 P.append(ABOUT)
 CSVS=[('exams-cancelled-since-2021','Exams cancelled since 2021'),('voter-list-revision','Voter-list revision by state'),('party-income','BJP and Congress income by year'),('national-parties-2024-25','National parties, 2024-25'),('state-debt','State debt, 2014 to 2026'),('adani-projects','Government projects awarded to Adani companies')]
+import quotes as QT
+_mix=[]
+for i in range(max(len(QT.QUOTES),len(QT.OWN))):
+    if i<len(QT.QUOTES): _mix.append(dict(q=QT.QUOTES[i][0],a=QT.QUOTES[i][1],w=QT.QUOTES[i][2],u=QT.QUOTES[i][3]))
+    if i<len(QT.OWN): _mix.append(dict(q=QT.OWN[i][1],a='IndiaWatch',w='our own line on '+QT.OWN[i][0].lower(),u=''))
+P.append(dict(slug='quotes-on-democracy',crumb='Words on democracy and freedom',pub='2027-01-01',
+ title='Quotes on Democracy, Freedom and Dissent, With Sources',
+ desc='Real quotes on democracy, free speech and dissent from Ambedkar, Tagore, Gandhi, the Supreme Court and others, each traced to its source.',
+ h1='Words on democracy, free thought and dissent',
+ lead='Many famous quotes online were never said by the person named. Each one here links to a source for the words. The lines in the second list are ours, and we sign them.',
+ body='<section id="quotes"><h2>Quotes we could trace</h2>'+''.join(f'<blockquote style="margin:0 0 26px;padding:2px 0 2px 16px;border-left:3px solid #95483f"><p style="font:italic 20px/1.5 Lora,Georgia,serif;margin:0 0 6px">“{q}”</p><p class="meta" style="margin:0"><b>{w}</b>. {c} (<a href="{u}" rel="noopener">source</a>)</p></blockquote>' for q,w,c,u in QT.QUOTES)+'</section>'
+  '<section id="ours"><h2>Lines by IndiaWatch</h2><ul>'+''.join(f'<li><b>{t}.</b> {q}</li>' for t,q in QT.OWN)+'</ul></section>'
+  '<section id="not-used"><h2>One famous quote we removed</h2><p>“The price of liberty is eternal vigilance” is often credited to Thomas Jefferson. The foundation that runs his home, Monticello, has found <a href="https://www.monticello.org/encyclopedia/eternal-vigilance-price-liberty-spurious-quotation" rel="noopener">no evidence that he said or wrote it</a>. We used to show it under his name.</p></section>',faq=[]))
 P.append(dict(slug='corrections',crumb='How we work and corrections',type='AboutPage',pub='2027-01-01',
  title='IndiaWatch Corrections, Editorial Rules and Data Downloads',
  desc='How IndiaWatch checks facts, what its labels mean, every correction made since 31 December 2026, and the data behind the charts to download.',
@@ -322,6 +335,15 @@ for p in P:
 '''
     d=pathlib.Path(p['slug']); d.mkdir(exist_ok=True); (d/'index.html').write_text(out,encoding='utf8')
     print(p['slug'],len(p['title']),len(p['desc']))
+_f=_mix[0]
+_Q=f'''<section id="iw-words" aria-labelledby="iw-words-h" style="margin:28px 20px 24px;padding:22px 20px;border-top:3px solid var(--accent);background:var(--card-bg);max-width:820px"><h2 id="iw-words-h" style="font:700 15px/1.3 'Source Sans 3',sans-serif;color:var(--muted);margin:0 0 12px">On democracy, free thought and dissent</h2><div id="iw-words-box" aria-live="polite" style="min-height:118px"><p style="font:italic 21px/1.5 Lora,Georgia,serif;color:var(--ink);margin:0 0 8px">“{_f["q"]}”</p><p style="font:16px/1.45 'Source Sans 3',sans-serif;color:var(--muted);margin:0"><b>{_f["a"]}</b>, {_f["w"]} (<a href="{_f["u"]}" target="_blank" rel="noopener" style="color:var(--accent)">source</a>)</p></div><p style="font:700 16px/1.4 'Source Sans 3',sans-serif;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center"><button type="button" id="iw-words-next" style="font:inherit;color:#fff;background:#95483f;border:0;border-radius:8px;padding:11px 18px;min-height:44px;cursor:pointer">Another one</button><a id="iw-words-x" href="https://x.com/intent/post" target="_blank" rel="noopener" style="color:var(--accent);padding:10px 0">Share on X</a><a href="/quotes-on-democracy/" style="color:var(--accent);padding:10px 0">All of them, with sources</a></p>
+<script>(function(){{var L={json.dumps(_mix,ensure_ascii=False).replace("</","<\\/")},b=document.getElementById('iw-words-box'),x=document.getElementById('iw-words-x'),i=Math.floor((Date.now()+198e5)/864e5)%L.length;
+function show(){{var o=L[i],p=b.children[0],m=b.children[1];p.textContent='“'+o.q+'”';m.textContent='';var n=document.createElement('b');n.textContent=o.a;m.append(n,', '+o.w);if(o.u){{var a=document.createElement('a');a.href=o.u;a.target='_blank';a.rel='noopener';a.textContent='source';a.style.color='var(--accent)';m.append(' (',a,')')}}
+x.href='https://x.com/intent/post?text='+encodeURIComponent('“'+o.q+'” '+o.a)+'&url='+encodeURIComponent('https://indiawatch.net/quotes-on-democracy/')}}
+document.getElementById('iw-words-next').onclick=function(){{i=(i+1)%L.length;show()}};show()}})();</script></section>'''
+_h=open('index.html',encoding='utf8').read()
+_h,_n=re.subn(r'<!--WORDS:START-->.*?<!--WORDS:END-->',lambda m:'<!--WORDS:START-->'+_Q+'<!--WORDS:END-->',_h,flags=re.S); assert _n==1
+open('index.html','w',encoding='utf8').write(_h)
 urls=['/']+[f"/{p['slug']}/" for p in P]
 open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{PUB}</lastmod></url>\n' for u in urls)+'</urlset>\n')
 
