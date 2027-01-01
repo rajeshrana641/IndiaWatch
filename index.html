@@ -3000,7 +3000,7 @@ const SEARCH_INDEX=[
 ];
 
 let iwIdx=null, iwIdxP=null, iwHits=[], iwSel=-1;
-function iwLoadIdx(){ return iwIdxP || (iwIdxP=fetch('/assets/search.json?v=b056d74a').then(r=>r.json()).then(d=>{iwIdx=d.map(e=>({t:e[0],x:e[1],u:e[2],g:e[3],r:e[4]}));}).catch(()=>{iwIdxP=null;})); }
+function iwLoadIdx(){ return iwIdxP || (iwIdxP=fetch('/assets/search.json?v=36d18a43').then(r=>r.json()).then(d=>{iwIdx=d.map(e=>({t:e[0],x:e[1],u:e[2],g:e[3],r:e[4]}));}).catch(()=>{iwIdxP=null;})); }
 const iwNorm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').replace(/[^\p{L}\p{N}\p{M}]+/gu,' ').trim();
 const iwEsc=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function iwNear(a,b){ if(Math.abs(a.length-b.length)>1) return false; let i=0,j=0,d=0; while(i<a.length&&j<b.length){ if(a[i]===b[j]){i++;j++;continue;} if(++d>1) return false; if(a[i]===b[j+1]&&a[i+1]===b[j]){i+=2;j+=2;} else if(a.length>b.length) i++; else if(b.length>a.length) j++; else {i++;j++;} } return d+(a.length-i)+(b.length-j)<=1; }
